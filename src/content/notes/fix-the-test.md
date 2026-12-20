@@ -1,10 +1,10 @@
 ---
-title: Half my failing evals were my fault
+title: 53 of 58 eval failures were fixed outside the prompt
 description: What first runs across eight agent eval suites actually caught — and why I now read every failure before touching the prompt.
 date: 2026-12-18
 ---
 
-I keep a log of what each eval suite caught on its first run. Across eight agents, a pattern showed up that I didn't expect: a large share of the failures were mine, not the model's.
+I keep a log of what each eval suite caught before it went green. Across eight agents there were 58 failing cases, and only 5 of them were fixed by rewording the agent's instructions. The other 53 were fixed in my test data, my simulator, my tool schemas, my policy code or my fact checker.
 
 | Agent | First run | What was actually wrong |
 |---|---|---|
@@ -14,6 +14,8 @@ I keep a log of what each eval suite caught on its first run. Across eight agent
 | [Check calls](/work/check-call-agent/) | 19 / 20 | **My test case** expected no escalation where the rule requires one |
 | [Rental](/work/rental-assistant/) | 24 / 25 | **My tool schema** required a field no rule uses |
 | [Claims](/work/claims-agent/) | 44 / 50 | A real prompt issue (over-asking) — plus one badly written case |
+| [Returns](/work/returns-agent/) | 4 / 20 | **My tool design**: identity as a parameter, items as free text, then a bug in my policy |
+| [Outbound](/work/outbound-program/) | 2 / 15 (run 2) | **My program's own ask** ("15 minutes") tripped my fact check |
 
 ## What I do differently now
 
