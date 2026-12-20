@@ -1,0 +1,119 @@
+[
+  {
+    "name": "kenethruizgtz",
+    "description": "Profile README",
+    "language": "Python",
+    "pushedAt": "2026-12-20T12:35:58Z",
+    "url": "https://github.com/kenethruizgtz/kenethruizgtz",
+    "homepage": "",
+    "stars": 0
+  },
+  {
+    "name": "kenethruizgtz.github.io",
+    "description": "Portfolio: case studies of LLM agents with every eval case and transcript browsable",
+    "language": "Astro",
+    "pushedAt": "2026-12-20T12:35:48Z",
+    "url": "https://github.com/kenethruizgtz/kenethruizgtz.github.io",
+    "homepage": "https://kenethruizgtz.github.io",
+    "stars": 0
+  },
+  {
+    "name": "outbound-sanitario-demo",
+    "description": "Outbound program with expected-value scoring and first-touch emails that cannot invent facts, plus attribution sheet",
+    "language": "Python",
+    "pushedAt": "2026-12-20T11:51:32Z",
+    "url": "https://github.com/kenethruizgtz/outbound-sanitario-demo",
+    "homepage": "https://kenethruizgtz.github.io/work/outbound-program/",
+    "stars": 0
+  },
+  {
+    "name": "check-calls-demo",
+    "description": "Voice check-call agent for freight: location, ETA and incidents, rule-based escalation, 20 simulated driver calls",
+    "language": "Python",
+    "pushedAt": "2026-12-20T11:51:26Z",
+    "url": "https://github.com/kenethruizgtz/check-calls-demo",
+    "homepage": "https://kenethruizgtz.github.io/work/check-call-agent/",
+    "stars": 0
+  },
+  {
+    "name": "asistente-alquiler-demo",
+    "description": "WhatsApp-style rental assistant: qualifies leads, matches flats, books real viewing slots; 25 simulated evals",
+    "language": "Python",
+    "pushedAt": "2026-12-20T11:51:22Z",
+    "url": "https://github.com/kenethruizgtz/asistente-alquiler-demo",
+    "homepage": "https://kenethruizgtz.github.io/work/rental-assistant/",
+    "stars": 0
+  },
+  {
+    "name": "agente-devoluciones-demo",
+    "description": "Instagram returns agent for a fashion store: exchange before refund, policy in code, 20 simulated-customer evals",
+    "language": "Python",
+    "pushedAt": "2026-12-20T11:51:17Z",
+    "url": "https://github.com/kenethruizgtz/agente-devoluciones-demo",
+    "homepage": "https://kenethruizgtz.github.io/work/returns-agent/",
+    "stars": 0
+  },
+  {
+    "name": "agente-retencion-demo",
+    "description": "Telecom retention agent with commercial policy in code and 30 simulated-customer evals (30/30, 0 off-policy offers)",
+    "language": "Python",
+    "pushedAt": "2026-12-20T11:51:12Z",
+    "url": "https://github.com/kenethruizgtz/agente-retencion-demo",
+    "homepage": "https://kenethruizgtz.github.io/work/retention-agent/",
+    "stars": 0
+  },
+  {
+    "name": "agente-cobros-demo",
+    "description": "Collections agent: invoice extraction (ES/DE), rule-based bank reconciliation and reminder drafts; 20/20 statuses correct",
+    "language": "Python",
+    "pushedAt": "2026-12-20T11:51:07Z",
+    "url": "https://github.com/kenethruizgtz/agente-cobros-demo",
+    "homepage": "https://kenethruizgtz.github.io/work/collections-agent/",
+    "stars": 0
+  },
+  {
+    "name": "digital-worker-facturas",
+    "description": "AP digital worker: Claude extracts supplier invoices, rules 3-way match against PO and goods received; 30/30 decisions, 0 wrong approvals",
+    "language": "Python",
+    "pushedAt": "2026-12-20T11:51:02Z",
+    "url": "https://github.com/kenethruizgtz/digital-worker-facturas",
+    "homepage": "https://kenethruizgtz.github.io/work/ap-digital-worker/",
+    "stars": 0
+  },
+  {
+    "name": "agente-siniestros-demo",
+    "description": "Insurance claims agent: router + tool-using specialists, rule-based human handoff, PII masking, 50 evals (50/50, 0 PII leaks)",
+    "language": "Python",
+    "pushedAt": "2026-12-20T11:50:57Z",
+    "url": "https://github.com/kenethruizgtz/agente-siniestros-demo",
+    "homepage": "https://kenethruizgtz.github.io/work/claims-agent/",
+    "stars": 0
+  },
+  {
+    "name": "rcyr-prestamos",
+    "description": "RCyR UC3M: reglas en Visual Prolog para la concesión de préstamos",
+    "language": "Prolog",
+    "pushedAt": "2026-10-25T13:42:19Z",
+    "url": "https://github.com/kenethruizgtz/rcyr-prestamos",
+    "homepage": "",
+    "stars": 0
+  },
+  {
+    "name": "pnud-nft-api",
+    "description": "API REST para proyectos de impacto ambiental con metadata NFT compatible con OpenSea/ERC-721",
+    "language": "TypeScript",
+    "pushedAt": "2025-09-10T17:14:41Z",
+    "url": "https://github.com/kenethruizgtz/pnud-nft-api",
+    "homepage": "",
+    "stars": 0
+  },
+  {
+    "name": "Elenchus",
+    "description": "legalai",
+    "language": "",
+    "pushedAt": "2025-06-08T18:59:52Z",
+    "url": "https://github.com/kenethruizgtz/Elenchus",
+    "homepage": "",
+    "stars": 0
+  }
+]

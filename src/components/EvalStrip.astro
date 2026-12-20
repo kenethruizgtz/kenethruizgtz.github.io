@@ -3,21 +3,19 @@ import type { EvalCase } from '../lib/evals';
 interface Props { cases: EvalCase[]; size?: number; href?: string; label?: string }
 const { cases, size = 10, href, label } = Astro.props;
 const passed = cases.filter((c) => c.pass).length;
+const tip = (c: EvalCase) => `#${c.id} ${c.label}: ${c.pass ? 'passed' : 'failed'}`;
 ---
-<div class="strip" style={`--s:${size}px`} role="img" aria-label={`${label ?? 'Eval cases'}: ${passed} of ${cases.length} passing`}>
+<div class="strip" style={`--s:${size}px`} role="img" aria-label={`${label ?? 'Eval cases'}: ${passed} of ${cases.length} passed`}>
   {cases.map((c) => (
-    href
-      ? <a href={`${href}#case-${c.id}`} class:list={['cell', { fail: !c.pass }]} title={`#${c.id} · ${c.label} — ${c.pass ? 'pass' : 'fail'}`} tabindex="-1"></a>
-      : <span class:list={['cell', { fail: !c.pass }]} title={`#${c.id} · ${c.label} — ${c.pass ? 'pass' : 'fail'}`}></span>
+    href !== undefined
+      ? <a href={`${href}#case-${c.id}`} class:list={['cell', { fail: !c.pass }]} title={tip(c)} tabindex="-1"></a>
+      : <span class:list={['cell', { fail: !c.pass }]} title={tip(c)}></span>
   ))}
 </div>
+
 <style>
   .strip { display: flex; flex-wrap: wrap; gap: 3px; }
-  .cell {
-    width: var(--s); height: var(--s); border-radius: 2px;
-    background: var(--pass); opacity: 0.88; display: block;
-    transition: transform 0.12s, opacity 0.12s;
-  }
-  .cell:hover { transform: scale(1.5); opacity: 1; }
-  .cell.fail { background: var(--fail); }
+  .cell { width: var(--s); height: var(--s); background: var(--ink); display: block; }
+  a.cell:hover { background: var(--red); }
+  .cell.fail { background: var(--red); }
 </style>

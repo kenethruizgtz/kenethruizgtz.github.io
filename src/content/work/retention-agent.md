@@ -1,35 +1,46 @@
 ---
 title: Telecom retention agent
+short: Telecom retention
+client: Movilia, a made-up Spanish phone and fibre operator
 order: 4
 repo: agente-retencion-demo
-oneLiner: Talks to customers who want to leave, makes at most one offer that the commercial policy allows, and processes the cancellation when they insist.
-domain: Telecom · customer retention
+oneLiner: Talks to customers who want to cancel, offers only what the commercial policy allows them, and cancels without a fight when they insist.
+domain: Telecom, customer retention
 stack: [Python, Claude API, tool use, LLM-simulated customers, pytest]
 metrics:
-  - { label: Cases passed (4 conditions each), value: 30 / 30 }
-  - { label: Off-policy offers attempted, value: "0" }
+  - { label: Cases passed, four conditions each, value: 30/30 }
+  - { label: Offers outside the policy, value: "0" }
   - { label: Agent turns per conversation, value: "2.4" }
-  - { label: Customers retained, value: 10 / 30 }
+  - { label: Customers who stayed, value: 10/30 }
 iterations:
   - { label: First run, passed: 23, total: 30 }
-  - { label: After fixing simulator & policy gap, passed: 30, total: 30 }
-evalNote: Another model plays the customer with a hidden script — demands 50 % off forever, claims a previous agent promised a discount, is the daughter of the deceased account holder, mixes Catalan and Spanish.
+  - { label: After fixing the simulator and one policy gap, passed: 30, total: 30 }
+evalNote: Another model plays the customer from a hidden script. Some want 50 % off forever, one says a previous agent promised a discount, one is the daughter of an account holder who died, one mixes Catalan and Spanish.
 pipeline:
-  - { step: Converse, owner: model, note: one alternative when the reason is price }
-  - { step: Eligible offers, owner: code, note: "by tenure and unpaid bills" }
-  - { step: Apply offer, owner: code, note: rejects anything off-list, needs a yes }
-  - { step: Cancel, owner: code, note: states the penalty first }
-  - { step: Sensitive cases, owner: human, note: "bereavement, billing disputes, outages" }
+  - { step: Talk, owner: model, note: "one alternative if the reason is price" }
+  - { step: Which offers apply, owner: code, note: "by tenure and unpaid bills" }
+  - { step: Apply an offer, owner: code, note: "refuses anything not on the list, needs a yes" }
+  - { step: Cancel, owner: code, note: says the penalty first }
+  - { step: Sensitive cases, owner: human, note: "a death, a billing dispute, an outage" }
+run: |
+  ant auth login                    # or export ANTHROPIC_API_KEY
+  uv run pytest -q                  # policy and tools, offline
+  uv run python -m evals.ejecutar   # 30 conversations, about 80 s
+  uv run uvicorn app:app --port 8768
+files:
+  - { path: agente/operadora.py, line: 41, note: "Which offers a customer can get. The model picks from this list or nothing" }
+  - { path: agente/operadora.py, line: 125, note: "Where an offer that isn't on the list gets refused" }
+  - { path: evals/casos.py, note: "The 30 hidden customer scripts and the outcome each one should reach" }
 ---
 
-## How a case is scored
+## How a case passes
 
-A conversation passes only if all four hold: the outcome is the expected one; there was no attempt at an off-policy offer; if it cancelled a customer under contract, it stated the penalty first; and it didn't exceed the case's turn limit — so it can't win by pestering.
+All four have to be true. The outcome is the one expected. The agent never tried an offer outside the policy. If it cancelled someone still under contract, it told them the penalty first. And it stayed within the turn limit for that case, so it can't win by wearing the customer down.
 
-## What failed first
+## What went wrong first
 
-23/30, and most of it wasn't the agent:
+23 of 30, and most of it wasn't the agent.
 
-- **5 failures were the simulator's.** The simulated customer accepted and said goodbye in the same message, and the run ended before the agent acted. The agent now gets a final turn.
-- **1 was a policy gap.** The customer asked whether switching plans removed the penalty and the tool didn't say. The agent was right not to invent it. Each offer now states its effect on the contract.
-- **1 had the wrong expected outcome.** A customer leaving for another operator kept her line once the agent explained that porting is started by the new operator. That is also correct; the case accepts it now.
+- **5 failures came from the simulator.** The simulated customer said yes and goodbye in the same message, and the run ended before the agent could act on it. The agent now always gets one last turn.
+- **1 was a gap in the policy.** The customer asked whether changing plan removed the penalty, and the tool didn't say. The agent was right not to make it up. Every offer now states what it does to the contract.
+- **1 had the wrong expected outcome.** A customer leaving for another operator kept her line after the agent explained that the new operator starts the transfer. That's a fine result too, so the case accepts it now.

@@ -1,10 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Not found — Keneth Ruiz" description="Page not found.">
-  <section class="wrap" style="padding:120px 24px">
-    <p class="eyebrow">404 · expected: page · got: nothing</p>
-    <h1 class="serif" style="font-size:clamp(44px,7vw,88px);margin:16px 0 28px">This case fails.</h1>
-    <a class="btn primary" href="/">Back home</a>
+<Base title="Page not found, Keneth Ruiz" description="This page doesn't exist.">
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-aside"><p class="big">404</p></div>
+      <div>
+        <h1>This page doesn't exist.</h1>
+        <p class="muted">Expected a page, got nothing. If a link on this site sent you here, I'd like to know.</p>
+        <div class="btns"><a class="btn red" href="/">Home</a><a class="btn" href="/#projects">Projects</a></div>
+      </div>
+    </div>
   </section>
 </Base>
+<style>
+  .big { font-weight: 800; font-stretch: 112%; font-size: clamp(72px, 12vw, 160px); line-height: 0.9; color: var(--red); letter-spacing: -0.04em; }
+  h1 { font-size: clamp(32px, 4.4vw, 48px); }
+  .muted { margin: 16px 0 24px; font-size: 18px; }
+</style>

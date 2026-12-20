@@ -1,313 +1,811 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import EvalStrip from '../components/EvalStrip.astro';
 import { evalsFor } from '../lib/evals';
+import repos from '../data/repos.json';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const runs = work.map((w) => ({ w, run: evalsFor(w.id) }));
 const total = runs.reduce((n, r) => n + r.run.total, 0);
 const passed = runs.reduce((n, r) => n + r.run.passed, 0);
-const firstRun = work.reduce(
-  (acc, w) => ({ p: acc.p + w.data.iterations[0].passed, t: acc.t + w.data.iterations[0].total }),
-  { p: 0, t: 0 },
-);
+const firstPassed = work.reduce((n, w) => n + w.data.iterations[0].passed, 0);
 const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-const principles = [
-  ['Policy lives in code', 'The model talks and picks tools. Anything that costs money, touches personal data or can’t be undone is decided by a function with a test.'],
-  ['Evals before demos', 'Every agent ships with a suite of scripted or simulated cases and a pass condition stricter than “sounds right”. The first run is part of the story.'],
-  ['Personal data stays home', 'Identifiers are swapped for placeholders before any model call and resolved inside the tools. Leaks are counted, not assumed.'],
-  ['A human is one step away', 'Handoff is a feature with rules and a summary, not a failure mode. The agent knows when to stop.'],
+// The hero shows one real test conversation, shortened but with the words unchanged.
+const retention = evalsFor('retention-agent');
+const lucia = retention.cases.find((c) => String(c.id) === '7')!;
+const t = lucia.transcript ?? [];
+const firstParas = (s: string, n: number) => s.split('\n\n').slice(0, n).join('\n\n');
+const chat = [
+  { who: 'user', text: firstParas(t[2].text, 2) },
+  { who: 'agent', text: firstParas(t[3].text, 2) + ' […]' },
+  { who: 'gap', text: '2 more turns' },
+  { who: 'user', text: t[6].text.split('\n\n')[1] },
+  { who: 'agent', text: firstParas(t[7].text, 1) },
+];
+const code = [
+  'if nombre == "aplicar_oferta":',
+  '    validas = {o["id"]: o for o in ofertas_para(c)}',
+  '    if args["oferta_id"] not in validas:',
+  '        conv.rechazos += 1',
+  '        return {"error": "Oferta no permitida para este cliente."}',
+];
+
+const demoRepos = new Set(work.map((w) => w.data.repo));
+const otherRepos = repos.filter((r) => !demoRepos.has(r.name) && r.name !== 'kenethruizgtz' && r.language);
+const ago = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+
+const ways = [
+  ['Decisions go in code.', 'If an action costs money, touches personal data or can’t be undone, a function decides it and a test covers it. The model can ask for it. It can’t do it alone.'],
+  ['Tests come before the demo.', 'Every project here has a test suite with a strict pass condition, and I publish the first run as well as the last. Most first runs broke somewhere, and why they broke is usually the useful part.'],
+  ['Personal data stays out of the model.', 'IDs, phone numbers and account numbers are swapped for placeholders before any call and put back inside the tools. The tests count leaks instead of assuming there are none.'],
+  ['A person is always one step away.', 'Handing over to a human has its own rules and comes with a summary of the chat, so the customer doesn’t have to start again.'],
+];
+
+const jobs = [
+  {
+    when: 'Oct 2023 to now',
+    role: 'Software Engineer',
+    org: 'Burlingame Studios',
+    where: 'remote, San Francisco',
+    points: [
+      'Built an AI-powered CMS (Angular, NestJS) where LLMs check and tag content. Artist content workflows went from about a week to less than a day.',
+      'Brought Claude Code into the team’s code review, test writing, end-to-end checks and production log analysis.',
+      'Live-ops features for Garden Joy on .NET 8 and AWS (DynamoDB, Lambda, SQS, Redis): rewards, events, co-op, multi-week minigames. 50+ production fixes a month.',
+    ],
+  },
+  {
+    when: 'Aug 2024 to now',
+    role: 'Founder',
+    org: 'R2 Studio',
+    where: 'remote',
+    points: [
+      'My own studio. Agents, chatbots and invoice and PDF extraction for clients such as U3 Tech and Vudy.',
+      'Grafana on AWS EC2 for 100k+ API logs a month. 15+ dashboards that cut incident response by about half.',
+    ],
+  },
+  {
+    when: 'Jun 2024 to now',
+    role: 'Lead Professor',
+    org: 'Universidad Francisco Marroquín',
+    where: 'Guatemala',
+    points: [
+      'Software Product Development: teams take a product from the idea to AWS, with Scrum, Docker, CI/CD and tests. 30 to 50 students per course.',
+    ],
+  },
+  {
+    when: '2022 to 2023',
+    role: 'Before that',
+    org: 'BAM, STT Logistics, Digital Acceleration Partners',
+    where: '',
+    points: [
+      'Made a Flask API for 500+ daily users about 50 % faster and built an email system that sends 1,000+ a week. Power BI reports that cut reporting time by about 60 %. Client work in React.',
+    ],
+  },
 ];
 ---
 
 <Base
-  title="Keneth Ruiz — AI engineer building LLM agents with evals"
-  description="I build LLM agents that are allowed to touch real operations: claims, invoices, collections, returns, retention. Every agent ships with an eval suite — all cases and transcripts are on this site."
+  title="Keneth Ruiz, AI engineer in Madrid"
+  description="Keneth Ruiz builds AI agents for customer service and back-office work. Eight projects with code, case studies and every test conversation published."
 >
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Keneth Ruiz · AI engineer · Madrid</p>
-      <h1 class="serif">
-        I build LLM agents that are <em>allowed</em> to touch real operations.
-      </h1>
-      <p class="lede">
-        Insurance claims, supplier invoices, collections, returns, retention. The model talks; code decides anything that
-        costs money or can’t be undone; a human owns the exceptions. Every agent ships with an eval suite — and every case
-        is published below, transcripts included.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#work">See the work</a>
-        <a class="btn" href="#evals">Inspect {total} eval cases</a>
-        <a class="btn" href="https://github.com/kenethruizgtz">GitHub ↗</a>
+    <div class="wrap hero-in">
+      <div class="intro">
+        <div class="who">
+          <img src="/keneth.jpg" alt="Keneth Ruiz" width="96" height="96" />
+          <p>AI engineer in Madrid.<br />From Guatemala.</p>
+        </div>
+        <h1>I build AI agents that handle real customer and back-office work.</h1>
+        <p class="lede">
+          Insurance claims, supplier invoices, returns, phone calls to truck drivers. The model does the talking. Anything
+          that costs money is decided by code with tests, and every test conversation is on this site for you to read.
+        </p>
+        <div class="btns">
+          <a class="btn red" href="#projects">See the projects</a>
+          <a class="btn" href="/keneth-ruiz-cv.pdf">CV (PDF)</a>
+          <a class="btn" href="https://github.com/kenethruizgtz">GitHub</a>
+        </div>
+        <p class="now">
+          Now: software engineer at <strong>Burlingame Studios</strong>, founder of <strong>R2 Studio</strong>, MSc in
+          Applied AI at <strong>UC3M</strong>.
+        </p>
       </div>
 
-      <div class="hero-board" aria-label="Eval summary">
-        <div class="stat"><span class="n">{work.length}</span><span class="l">agents with eval suites</span></div>
-        <div class="stat"><span class="n">{total}</span><span class="l">published eval cases</span></div>
-        <div class="stat"><span class="n">{Math.round((firstRun.p / firstRun.t) * 100)}% → {Math.round((passed / total) * 100)}%</span><span class="l">before fixes → final, across all suites</span></div>
-        <div class="stat"><span class="n">0</span><span class="l">PII leaks · off-policy actions · wrong approvals</span></div>
-      </div>
+      <figure class="case" aria-label="A real test conversation from the retention agent">
+        <header>
+          <span><strong>Movilia</strong> retention agent</span>
+          <span class="pill">Test {lucia.id} of {retention.total} passed</span>
+        </header>
+        <div class="msgs">
+          {chat.map((m) =>
+            m.who === 'gap' ? (
+              <p class="gap">{m.text}</p>
+            ) : (
+              <p class={m.who}>
+                <span>{m.who === 'user' ? 'Lucía, simulated customer' : 'Agent'}</span>
+                {m.text}
+              </p>
+            ),
+          )}
+        </div>
+        <div class="code">
+          <p class="file">agente/operadora.py, line 125</p>
+          <pre>{code.map((l, i) => <code class:list={{ hit: i === 2 }}>{l + '\n'}</code>)}</pre>
+        </div>
+        <figcaption>
+          Lucía wanted half price forever. That offer isn't on her list, so even if the model had agreed, this check would have
+          refused it. It didn't have to. The customer is played by another model from a hidden script. Turns cut, words
+          unchanged. <a href="/work/retention-agent/#case-7">Read the whole conversation</a>.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section" id="evals">
+  <section class="figures" aria-label="In numbers">
+    <div class="wrap fig-in">
+      <div><span class="n">{work.length}</span><p>agents, each with its code, a case study and a test suite</p></div>
+      <div><span class="n">{total}</span><p>test cases, all published with transcripts</p></div>
+      <div><span class="n">{Math.round((firstPassed / total) * 100)}<small>%</small></span><p>passed on the first run. Every project says what broke and how I fixed it</p></div>
+      <div><span class="n red">0</span><p>wrong approvals, off-policy offers or personal-data leaks in the final runs</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Every square is a test case.</h2>
-        <p class="eyebrow">{passed}/{total} passing · click to open</p>
+      <div class="sec-aside">
+        <h2 class="sec-title">Projects</h2>
+        <p>Eight agents for made-up companies, built the way I build client work. Each card opens the case study, with the code, how to run it and every test.</p>
       </div>
-      <div class="board">
+      <ul class="cards">
         {runs.map(({ w, run }) => (
-          <a class="row" href={`/work/${w.id}/#evals`}>
-            <span class="row-title">{w.data.title}</span>
-            <EvalStrip cases={run.cases} size={11} label={w.data.title} />
-            <span class="row-score">{run.passed}/{run.total}</span>
-          </a>
-        ))}
-      </div>
-      <p class="fine">
-        Results are synced from each repository’s own results file, written when its suite ran. The squares are all green
-        because the failures were fixed — each project page shows the first run next to the final one, and what was wrong.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Selected work</h2>
-        <p class="eyebrow">8 case studies</p>
-      </div>
-      <div class="grid">
-        {runs.map(({ w, run }, i) => {
-          const first = w.data.iterations[0];
-          return (
-            <a class:list={['card', { feature: i === 0 }]} href={`/work/${w.id}/`}>
-              <div class="card-top">
-                <span class="eyebrow">{String(i + 1).padStart(2, '0')} · {w.data.domain}</span>
-                <span class="score">{first.passed}/{first.total} → {run.passed}/{run.total}</span>
-              </div>
-              <h3>{w.data.title}</h3>
-              <p>{w.data.oneLiner}</p>
-              <EvalStrip cases={run.cases} size={7} label={w.data.title} />
-              <div class="metrics">
-                {w.data.metrics.slice(0, i === 0 ? 4 : 2).map((m) => (
-                  <div><span class="mv">{m.value}</span><span class="ml">{m.label}</span></div>
-                ))}
-              </div>
-              <span class="more">Read the case study →</span>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="principles">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>How I build</h2>
-      </div>
-      <ol class="principles">
-        {principles.map(([t, d], i) => (
-          <li>
-            <span class="pi">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="notes">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Notes</h2>
-        <a class="eyebrow" href="/notes/">All notes →</a>
-      </div>
-      <ul class="notes">
-        {notes.map((n) => (
-          <li>
-            <a href={`/notes/${n.id}/`}>
-              <time datetime={n.data.date.toISOString()}>{fmt(n.data.date)}</time>
-              <span class="nt">{n.data.title}</span>
-              <span class="nd">{n.data.description}</span>
-            </a>
+          <li class="card">
+            <img src={`/shots/${w.id}-sm.webp`} alt={`Screenshot of the ${w.data.short.toLowerCase()} demo`} width="640" height="400" loading="lazy" />
+            <p class="client">{w.data.client}</p>
+            <h3><a href={`/work/${w.id}/`}>{w.data.short}</a></h3>
+            <p class="one">{w.data.oneLiner}</p>
+            <div class="card-foot">
+              <span class="score"><b>{run.passed}/{run.total}</b> tests</span>
+              <a class="code-link" href={`https://github.com/kenethruizgtz/${w.data.repo}`}>Code</a>
+            </div>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="section" id="about">
-    <div class="wrap about">
-      <div class="who">
-        <img src="/keneth.jpg" alt="Keneth Ruiz" width="240" height="240" loading="lazy" />
-        <h2 class="serif">About</h2>
-        <p class="eyebrow">Madrid · from Guatemala<br />Spanish · English · French</p>
+  <section class="sec" id="tests">
+    <div class="wrap">
+      <div class="sec-aside">
+        <h2 class="sec-title">What broke first</h2>
+        <p>Black is what passed on the first run. Red is what failed and got fixed after. Most fixes were outside the prompt.</p>
       </div>
       <div>
-        <div class="prose">
+        <ol class="board">
+          {runs.map(({ w, run }) => {
+            const first = w.data.iterations[0].passed;
+            const fixed = run.passed - first;
+            return (
+              <li>
+                <a href={`/work/${w.id}/#tests`}>
+                  <span class="bn">{w.data.short}</span>
+                  <span class="bar" aria-hidden="true">
+                    <span class="ok" style={`width:${(first / run.total) * 100}%`}></span>
+                    <span class="fx" style={`width:${(fixed / run.total) * 100}%`}></span>
+                  </span>
+                  <span class="bs">{first}{fixed > 0 && <em> + {fixed}</em>} <span>of {run.total}</span></span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="board-note">
+          {passed} of {total} pass now. <a href="/notes/fix-the-test/">53 of the 58 first-run failures were fixed outside the prompt</a>: in the test, the tools, the simulator or my own policy code.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-aside">
+        <h2 class="sec-title">How I build them</h2>
+      </div>
+      <div class="ways">
+        {ways.map(([h, p]) => (
+          <div>
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-aside about-side">
+        <img src="/keneth.jpg" alt="Keneth Ruiz" width="480" height="480" loading="lazy" />
+        <h2 class="sec-title">About</h2>
+        <p>Spanish, English, French.<br />Triathlon and long runs.<br />AFS volunteer since 2019.</p>
+      </div>
+      <div>
+        <div class="prose about-text">
           <p>
-            I’m Keneth, a software engineer with 4+ years building full-stack products, now focused on putting LLM agents
-            into real operations. I work remotely for Burlingame Studios in San Francisco, run R2 Studio, my own AI
-            engineering practice, and I’m doing an MSc in Applied AI at UC3M. I also teach software product development at UFM.
+            I’m Keneth. I grew up in Guatemala, studied software engineering at UFM, and now live in Madrid, where I’m doing
+            an MSc in Applied AI at UC3M. I’ve been shipping production software for over four years.
           </p>
           <p>
-            I care about the boring parts — policies, evals, audit trails, cost per conversation — because that’s what
-            decides whether an agent gets switched on.
+            Most of my week goes to Burlingame Studios in San Francisco, remotely: backend features for a live game and the
+            internal tools around it. I also run R2 Studio, where I build agents and automations for clients, and I teach a
+            product development course back at UFM.
+          </p>
+          <p>
+            What I like about agent work is the unglamorous part. Deciding what the model is allowed to do, writing the
+            tests, reading the transcripts when something fails. That’s where the projects above spent most of their time.
           </p>
         </div>
 
-        <ol class="timeline">
+        <ol class="jobs">
+          {jobs.map((j) => (
+            <li>
+              <span class="when">{j.when}</span>
+              <div>
+                <h3>{j.org} <span>{j.role}{j.where && `, ${j.where}`}</span></h3>
+                <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+              </div>
+            </li>
+          ))}
           <li>
-            <span class="when">Oct 2023 — now</span>
+            <span class="when">Education</span>
             <div>
-              <h3>Software Engineer · Burlingame Studios <span>remote, San Francisco</span></h3>
-              <ul>
-                <li>Built an AI-powered CMS (Angular, NestJS) where LLMs validate and tag content: artist workflows went from ~1 week to under 1 day.</li>
-                <li>Brought AI coding agents (Claude Code) into the team’s review, test generation, e2e validation and production log analysis.</li>
-                <li>Live-ops features end to end for Garden Joy on .NET 8 / C# on AWS (DynamoDB, Lambda, SQS, Redis); 50+ production fixes a month at ~90% resolution.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">Aug 2024 — now</span>
-            <div>
-              <h3>Founder, AI engineer · R2 Studio <span>remote</span></h3>
-              <ul>
-                <li>AI agents, chatbots and LLM document extraction (invoices, PDFs) for clients including U3 Tech and Vudy.</li>
-                <li>Grafana on AWS EC2 for 100k+ API logs a month; 15+ dashboards cut incident response ~50%.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">Jun 2024 — now</span>
-            <div>
-              <h3>Lead Professor · Universidad Francisco Marroquín</h3>
-              <ul>
-                <li>Software Product Development: teams take a product from idea to AWS with Scrum, Docker, CI/CD and testing. 30–50 students per course.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="when">2022 — 2023</span>
-            <div>
-              <h3>Earlier</h3>
-              <ul>
-                <li>Software developer at STT Logistics Group (Flask API for 500+ daily users, ~50% faster) and Digital Acceleration Partners; data analyst intern at Banco Agromercantil.</li>
-              </ul>
+              <h3>UC3M <span>MSc in Applied Artificial Intelligence, 2026 to 2027</span></h3>
+              <h3 class="h3b">UFM <span>BSc in Software Engineering, minor in Data Science, 2021 to 2024</span></h3>
             </div>
           </li>
         </ol>
-
-        <h3 class="sub">Education</h3>
-        <ul class="edu">
-          <li><strong>MSc Applied Artificial Intelligence</strong> · Universidad Carlos III de Madrid · 2026 — 2027</li>
-          <li><strong>BSc Software Engineering</strong>, Data Science minor · Universidad Francisco Marroquín · 2021 — 2024</li>
-        </ul>
-
-        <p class="stack">
-          <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">C# / .NET 8</span><span class="tag">FastAPI</span><span class="tag">NestJS</span><span class="tag">Angular</span><span class="tag">React / Next.js</span><span class="tag">PostgreSQL</span><span class="tag">DynamoDB</span><span class="tag">Redis</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Claude API</span><span class="tag">pytest</span>
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="mailto:keneth.r2studio@gmail.com">keneth.r2studio@gmail.com</a>
-          <a class="btn" href="/keneth-ruiz-cv.pdf">CV (PDF)</a>
-          <a class="btn" href="https://www.linkedin.com/in/keneth-ruiz-9b10241b0/">LinkedIn ↗</a>
-          <a class="btn" href="https://github.com/kenethruizgtz">GitHub ↗</a>
+        <div class="btns about-btns">
+          <a class="btn red" href="/cv/">Full CV</a>
+          <a class="btn" href="https://www.linkedin.com/in/keneth-ruiz-9b10241b0/">LinkedIn</a>
+          <a class="btn" href="mailto:keneth.r2studio@gmail.com">Email me</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  {otherRepos.length > 0 && (
+    <section class="sec" id="code">
+      <div class="wrap">
+        <div class="sec-aside">
+          <h2 class="sec-title">More on GitHub</h2>
+          <p>Coursework and side projects. The list updates itself from GitHub on every deploy.</p>
+        </div>
+        <div>
+          <ul class="repos">
+            {otherRepos.map((r) => (
+              <li>
+                <a href={r.url}>{r.name}</a>
+                <span class="rd">{r.description}</span>
+                <span class="rl">{r.language}</span>
+                <span class="rt">{ago(r.pushedAt)}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="more"><a href="https://github.com/kenethruizgtz?tab=repositories">All {repos.length} repositories</a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec" id="notes">
+    <div class="wrap">
+      <div class="sec-aside">
+        <h2 class="sec-title">Notes</h2>
+        <p><a href="/notes/">All notes</a> · <a href="/rss.xml">RSS</a></p>
+      </div>
+      <ul class="notes">
+        {notes.map((n) => (
+          <li>
+            <a href={`/notes/${n.id}/`}>
+              <span class="nt">{n.data.title}</span>
+              <span class="nd">{n.data.description}</span>
+              <time datetime={n.data.date.toISOString()}>{fmt(n.data.date)}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { padding: 96px 0 88px; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ''; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--pass) 10%, transparent), transparent);
-    pointer-events: none;
+  /* Hero */
+  .hero {
+    padding-block: clamp(32px, 5vw, 72px) clamp(32px, 4vw, 56px);
   }
-  .hero h1 { font-size: clamp(46px, 7.4vw, 96px); max-width: 14ch; margin: 22px 0 26px; line-height: 0.98; }
-  .hero h1 em { color: var(--pass); }
-  .lede { max-width: 62ch; font-size: 19px; color: #cfcdc4; margin: 0 0 32px; }
-  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
-  .hero-board {
-    margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line); gap: 1px;
+  .hero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
   }
-  .stat { background: var(--bg-2); padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
-  .stat .n { font-family: var(--serif); font-size: 40px; line-height: 1; }
-  .stat .l { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  @media (max-width: 820px) { .hero-board { grid-template-columns: repeat(2, 1fr); } .stat .n { font-size: 30px; } }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .who img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .who p {
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--grey);
+  }
+  h1 {
+    font-size: clamp(34px, 4.4vw, 52px);
+  }
+  .lede {
+    margin: 22px 0 28px;
+    font-size: clamp(18px, 1.6vw, 20px);
+    max-width: 46ch;
+  }
+  .now {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--grey);
+    max-width: 48ch;
+  }
+  .now strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
 
-  .board { display: grid; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line); }
-  .row {
-    display: grid; grid-template-columns: 260px 1fr 64px; gap: 20px; align-items: center;
-    padding: 16px 20px; background: var(--bg-2); text-decoration: none;
+  .case {
+    margin: 0;
+    border: 2px solid var(--ink);
+    background: var(--bg);
   }
-  .row:hover { background: var(--bg-3); }
-  .row-title { font-weight: 500; }
-  .row-score { font-family: var(--mono); font-size: 13px; color: var(--pass); text-align: right; }
-  @media (max-width: 720px) { .row { grid-template-columns: 1fr 56px; } .row :global(.strip) { grid-column: 1 / -1; grid-row: 2; } }
-  .fine { font-size: 14px; color: var(--muted); max-width: 72ch; margin-top: 18px; }
+  .case header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 15px;
+  }
+  .pill {
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 10px;
+  }
+  .msgs {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--soft);
+  }
+  .msgs p {
+    max-width: 86%;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-line;
+  }
+  .msgs p span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--grey);
+    margin-bottom: 2px;
+  }
+  .msgs .user {
+    background: var(--bg);
+  }
+  .msgs .agent {
+    justify-self: end;
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .msgs .agent span {
+    color: color-mix(in srgb, var(--bg) 65%, var(--ink));
+  }
+  .msgs .gap {
+    justify-self: center;
+    font-size: 13px;
+    color: var(--grey);
+    padding: 0;
+  }
+  .code {
+    background: #111;
+    color: #e8e8e4;
+    padding: 14px 16px 16px;
+  }
+  .file {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #8d8d88;
+    margin-bottom: 8px;
+  }
+  .code pre {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .code code {
+    display: block;
+    font-size: inherit;
+  }
+  .code .hit {
+    background: #e4002b;
+    color: #fff;
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .case figcaption {
+    padding: 14px 16px 16px;
+    font-size: 14px;
+    color: var(--grey);
+    border-top: 2px solid var(--ink);
+  }
+  @media (max-width: 960px) {
+    .hero-in {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  /* Figures */
+  .figures {
+    padding-block: 8px clamp(24px, 3vw, 40px);
+  }
+  .fig-in {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .fig-in > div {
+    border-top: 6px solid var(--ink);
+    padding-top: 12px;
+  }
+  .n {
+    display: block;
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: clamp(56px, 7vw, 104px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .n small {
+    font-size: 0.5em;
+  }
+  .n.red {
+    color: var(--red);
+  }
+  .fig-in p {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--grey);
+    max-width: 26ch;
+  }
+  @media (max-width: 760px) {
+    .fig-in {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Project cards */
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 28px;
+  }
   .card {
-    display: flex; flex-direction: column; gap: 14px; padding: 26px; text-decoration: none;
-    border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2);
-    transition: border-color 0.15s, transform 0.15s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
   }
-  .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
-  .card.feature { grid-column: 1 / -1; background: linear-gradient(135deg, var(--bg-2), var(--bg-3)); }
-  .card.feature h3 { font-size: clamp(32px, 4vw, 44px); }
-  .card-top { display: flex; justify-content: space-between; gap: 12px; }
-  .score { font-family: var(--mono); font-size: 12px; color: var(--pass); white-space: nowrap; }
-  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; }
-  .card p { margin: 0; color: #cfcdc4; font-size: 15.5px; }
-  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: auto; }
-  .metrics div { display: flex; flex-direction: column; }
-  .mv { font-family: var(--mono); font-size: 17px; }
-  .ml { font-size: 12.5px; color: var(--muted); }
-  .more { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .card:hover .more { color: var(--pass); }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card img {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    object-fit: cover;
+    object-position: top left;
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .client {
+    font-size: 13px;
+    color: var(--grey);
+  }
+  .card h3 {
+    font-size: 26px;
+    margin: 4px 0 8px;
+  }
+  .card h3 a {
+    text-decoration: none;
+  }
+  .card h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .card:hover h3 a {
+    color: var(--red);
+  }
+  .card:hover img {
+    border-color: var(--ink);
+  }
+  .one {
+    font-size: 15px;
+    color: var(--grey);
+    flex: 1;
+  }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 2px solid var(--ink);
+    font-size: 15px;
+  }
+  .score b {
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: 20px;
+  }
+  .code-link {
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    padding: 10px 0 10px 16px;
+  }
+  @media (max-width: 680px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 
-  .principles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .principles .pi { font-family: var(--mono); font-size: 12px; color: var(--pass); }
-  .principles h3 { font-size: 19px; font-weight: 600; margin: 10px 0 8px; letter-spacing: -0.01em; }
-  .principles p { margin: 0; color: var(--muted); font-size: 15px; }
-  @media (max-width: 900px) { .principles { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .principles { grid-template-columns: 1fr; } }
+  /* Board */
+  .board {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .board a {
+    display: grid;
+    grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 8.5em;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .board a:hover .bn {
+    color: var(--red);
+  }
+  .bn {
+    font-weight: 600;
+  }
+  .bar {
+    display: flex;
+    height: 18px;
+    background: var(--soft);
+  }
+  .bar .ok {
+    background: var(--ink);
+  }
+  .bar .fx {
+    background: var(--red);
+  }
+  .bs {
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: 18px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .bs em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .bs span {
+    font-weight: 400;
+    font-stretch: 100%;
+    font-size: 14px;
+    color: var(--grey);
+  }
+  .board-note {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--grey);
+    max-width: 70ch;
+  }
+  .board-note a {
+    color: var(--ink);
+  }
+  @media (max-width: 600px) {
+    .board a {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 12px;
+    }
+    .bar {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
 
-  .notes { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .notes li { border-bottom: 1px solid var(--line); }
-  .notes a { display: grid; grid-template-columns: 130px 1fr; gap: 4px 24px; padding: 20px 0; text-decoration: none; }
-  .notes time { font-family: var(--mono); font-size: 12px; color: var(--faint); padding-top: 6px; grid-row: span 2; }
-  .nt { font-family: var(--serif); font-size: 26px; line-height: 1.2; }
-  .notes a:hover .nt { color: var(--pass); }
-  .nd { color: var(--muted); font-size: 15px; }
-  @media (max-width: 560px) { .notes a { grid-template-columns: 1fr; } .notes time { grid-row: auto; } }
+  /* Ways */
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 40px;
+  }
+  .ways h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .ways p {
+    color: var(--grey);
+  }
+  @media (max-width: 680px) {
+    .ways {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 
-  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
-  .about h2 { font-size: clamp(34px, 4.5vw, 52px); margin: 22px 0 8px; }
-  .who { position: sticky; top: 90px; align-self: start; }
-  .who img { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--line-2); filter: grayscale(0.15); }
-  .timeline { list-style: none; padding: 0; margin: 36px 0; border-left: 1px solid var(--line-2); }
-  .timeline > li { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 0 0 26px 22px; position: relative; }
-  .timeline > li::before { content: ''; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 2px; background: var(--pass); }
-  .when { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; }
-  .timeline h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-  .timeline h3 span { font-weight: 400; color: var(--faint); font-size: 14px; }
-  .timeline ul { margin: 8px 0 0; padding-left: 18px; color: #cfcdc4; font-size: 15px; }
-  .timeline ul li { margin-bottom: 4px; }
-  .sub { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
-  .edu { list-style: none; padding: 0; margin: 0 0 24px; color: #cfcdc4; font-size: 15px; display: grid; gap: 6px; }
-  @media (max-width: 640px) { .timeline > li { grid-template-columns: 1fr; gap: 4px; } }
-  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
-  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .who { position: static; } }
+  /* About */
+  .about-side img {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-bottom: 18px;
+  }
+  .about-text {
+    font-size: 19px;
+  }
+  .jobs {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+  }
+  .jobs > li {
+    display: grid;
+    grid-template-columns: 10em minmax(0, 1fr);
+    gap: 8px 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .jobs > li:first-child {
+    border-top: 2px solid var(--ink);
+  }
+  .when {
+    font-size: 14px;
+    color: var(--grey);
+    padding-top: 3px;
+  }
+  .jobs h3 {
+    font-size: 20px;
+  }
+  .jobs h3 span {
+    font-weight: 400;
+    font-stretch: 100%;
+    font-size: 16px;
+    color: var(--grey);
+    letter-spacing: 0;
+  }
+  .h3b {
+    margin-top: 10px !important;
+  }
+  .jobs ul {
+    margin: 8px 0 0;
+    padding-left: 1.1em;
+    font-size: 15px;
+  }
+  .jobs ul li + li {
+    margin-top: 4px;
+  }
+  .about-btns {
+    margin-top: 28px;
+  }
+  @media (max-width: 600px) {
+    .jobs > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Repos */
+  .repos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .repos li {
+    display: grid;
+    grid-template-columns: minmax(0, 14em) minmax(0, 1fr) 7em 6em;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    align-items: baseline;
+  }
+  .repos a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .rd,
+  .rl,
+  .rt {
+    color: var(--grey);
+  }
+  .rt {
+    text-align: right;
+  }
+  .more {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  @media (max-width: 680px) {
+    .repos li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .rd {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .rl {
+      display: none;
+    }
+  }
+
+  /* Notes */
+  .notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .notes a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .nt {
+    font-weight: 700;
+    font-size: 20px;
+  }
+  .notes a:hover .nt {
+    color: var(--red);
+  }
+  .nd {
+    grid-row: 2;
+    color: var(--grey);
+    font-size: 15px;
+  }
+  time {
+    font-size: 14px;
+    color: var(--grey);
+    white-space: nowrap;
+  }
 </style>

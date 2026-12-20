@@ -6,6 +6,8 @@ const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
   schema: z.object({
     title: z.string(),
+    short: z.string(),
+    client: z.string(),
     order: z.number(),
     repo: z.string(),
     oneLiner: z.string(),
@@ -15,6 +17,8 @@ const work = defineCollection({
     iterations: z.array(z.object({ label: z.string(), passed: z.number(), total: z.number() })),
     evalNote: z.string(),
     pipeline: z.array(z.object({ step: z.string(), owner: z.enum(['model', 'code', 'human']), note: z.string() })),
+    run: z.string(),
+    files: z.array(z.object({ path: z.string(), line: z.number().optional(), note: z.string() })),
   }),
 });
 

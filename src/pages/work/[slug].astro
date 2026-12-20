@@ -11,110 +11,299 @@ export async function getStaticPaths() {
   const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
   return work.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, next: work[(i + 1) % work.length] },
+    props: { entry, next: work[(i + 1) % work.length], index: i, count: work.length },
   }));
 }
 
-const { entry, next } = Astro.props;
+const { entry, next, index, count } = Astro.props;
 const d = entry.data;
 const run = evalsFor(entry.id);
 const { Content } = await render(entry);
 const repoUrl = `https://github.com/kenethruizgtz/${d.repo}`;
+const fileUrl = (f: { path: string; line?: number }) => `${repoUrl}/blob/HEAD/${f.path}${f.line ? `#L${f.line}` : ''}`;
+const runLines = d.run.trimEnd().split('\n');
 ---
 
-<Base title={`${d.title} — Keneth Ruiz`} description={d.oneLiner}>
+<Base title={`${d.title}, by Keneth Ruiz`} description={d.oneLiner}>
   <article>
     <header class="head">
       <div class="wrap">
-        <a href="/#work" class="eyebrow back">← All work</a>
-        <p class="eyebrow">{d.domain}</p>
-        <h1 class="serif">{d.title}</h1>
-        <p class="lede">{d.oneLiner}</p>
-        <div class="cta">
-          <a class="btn primary" href={repoUrl}>Code on GitHub ↗</a>
-          <a class="btn" href="#evals">Browse {run.total} eval cases</a>
+        <p class="crumbs"><a href="/#projects">Projects</a> <span>{index + 1} of {count}</span></p>
+        <div class="head-grid">
+          <div>
+            <p class="client">{d.client}</p>
+            <h1>{d.title}</h1>
+            <p class="lede">{d.oneLiner}</p>
+            <div class="btns">
+              <a class="btn red" href={repoUrl}>Code on GitHub</a>
+              <a class="btn" href="#run">Run it</a>
+              <a class="btn" href="#tests">All {run.total} tests</a>
+            </div>
+          </div>
+          <dl class="nums">
+            {d.metrics.map((m, i) => (
+              <div><dd class:list={{ first: i === 0 }}>{m.value}</dd><dt>{m.label}</dt></div>
+            ))}
+          </dl>
         </div>
-        <div class="tags">{d.stack.map((s) => <span class="tag">{s}</span>)}</div>
-        <dl class="metrics">
-          {d.metrics.map((m) => (
-            <div><dt>{m.label}</dt><dd>{m.value}</dd></div>
-          ))}
-        </dl>
+        <img class="shot" src={`/shots/${entry.id}.webp`} alt={`Screenshot of the ${d.short.toLowerCase()} demo running locally`} width="1280" height="800" />
+        <div class="shot-cap"><p>The demo running on my machine. The company and its data are made up.</p><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></div>
       </div>
     </header>
 
-    <section class="section">
+    <section class="sec">
       <div class="wrap">
-        <div class="section-head"><h2>Who decides what</h2></div>
+        <div class="sec-aside"><h2 class="sec-title">Who decides what</h2></div>
         <Pipeline steps={d.pipeline} />
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap two">
-        <div>
-          <h2 class="serif h2">From first run to final</h2>
-          <p class="muted">{d.evalNote}</p>
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-aside">
+          <h2 class="sec-title">First run to last</h2>
+          <p>{d.evalNote}</p>
         </div>
-        <div>
-          <Iterations items={d.iterations} />
-        </div>
+        <Iterations items={d.iterations} />
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap two">
-        <div class="aside">
-          <p class="eyebrow">Case study</p>
-        </div>
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-aside"><h2 class="sec-title">The story</h2></div>
         <div class="prose"><Content /></div>
       </div>
     </section>
 
-    <section class="section" id="evals">
+    <section class="sec" id="run">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Every case, every transcript</h2>
-          <EvalStrip cases={run.cases} size={12} href="" label={d.title} />
+        <div class="sec-aside">
+          <h2 class="sec-title">Run it</h2>
+          <p>Python 3.12 and <a href="https://docs.astral.sh/uv/">uv</a>. The tests run without an API key. The evals call Claude.</p>
+        </div>
+        <div class="run">
+          <div class="term-bar"><span>Terminal</span><button type="button" class="copy" id="copy-run">Copy</button></div>
+          <pre class="term" id="run-cmds"><code><span class="c"># clone</span>
+git clone {repoUrl}.git && cd {d.repo}
+{runLines.map((l) => {
+  const [cmd, ...rest] = l.split('#');
+  return <>{cmd}{rest.length > 0 && <span class="c">#{rest.join('#')}</span>}{'\n'}</>;
+})}</code></pre>
+          <h3 class="where">Where to look in the code</h3>
+          <ul class="files">
+            {d.files.map((f) => (
+              <li>
+                <a href={fileUrl(f)}><code>{f.path}{f.line ? `:${f.line}` : ''}</code></a>
+                <span>{f.note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="tests">
+      <div class="wrap">
+        <div class="sec-aside">
+          <h2 class="sec-title">Every test</h2>
+          <p>Open any row to read the scenario, what should happen, what happened, and the full conversation.</p>
+          <div class="strip"><EvalStrip cases={run.cases} size={12} href="" label={d.title} /></div>
         </div>
         <EvalExplorer run={run} />
       </div>
     </section>
 
-    <section class="section nextp">
-      <div class="wrap">
-        <a href={`/work/${next.id}/`} class="next">
-          <span class="eyebrow">Next case study</span>
-          <span class="serif nt">{next.data.title} →</span>
-        </a>
-      </div>
-    </section>
+    <nav class="next wrap" aria-label="Next project">
+      <a href={`/work/${next.id}/`}>
+        <span>Next project</span>
+        <strong>{next.data.title}</strong>
+      </a>
+    </nav>
   </article>
 </Base>
 
+<script>
+  const btn = document.getElementById('copy-run');
+  const pre = document.getElementById('run-cmds');
+  btn?.addEventListener('click', async () => {
+    const text = (pre?.innerText ?? '').split('\n').filter((l) => l.trim() && !l.trim().startsWith('#')).map((l) => l.replace(/\s+#.*$/, '')).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied';
+    } catch {
+      btn.textContent = 'Select and copy';
+    }
+    setTimeout(() => (btn.textContent = 'Copy'), 1800);
+  });
+</script>
+
 <style>
-  .head { padding: 72px 0 64px; }
-  .back { text-decoration: none; display: inline-block; margin-bottom: 28px; }
-  .back:hover { color: var(--pass); }
-  h1 { font-size: clamp(44px, 6.5vw, 84px); margin: 14px 0 20px; max-width: 18ch; line-height: 1; }
-  .lede { font-size: 20px; color: #cfcdc4; max-width: 60ch; margin: 0 0 28px; }
-  .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .metrics {
-    margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-    background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  .head {
+    padding-top: clamp(24px, 3vw, 40px);
   }
-  .metrics div { background: var(--bg-2); padding: 18px 20px; display: flex; flex-direction: column-reverse; gap: 6px; }
-  .metrics dt { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .metrics dd { margin: 0; font-family: var(--serif); font-size: 38px; line-height: 1; }
-  @media (max-width: 760px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
-  .two { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
-  @media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 24px; } }
-  .h2 { font-size: clamp(30px, 3.6vw, 42px); margin-bottom: 14px; }
-  .muted { color: var(--muted); font-size: 15px; margin: 0; }
-  .aside { position: sticky; top: 90px; }
-  .prose :global(h2:first-child) { margin-top: 0; }
-  .next { display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
-  .nt { font-size: clamp(30px, 4vw, 48px); }
-  .next:hover .nt { color: var(--pass); }
+  .crumbs {
+    display: flex;
+    gap: 14px;
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+  .crumbs span {
+    color: var(--grey);
+  }
+  .head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px 56px;
+    align-items: end;
+  }
+  .client {
+    font-size: 15px;
+    color: var(--grey);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(34px, 4.6vw, 52px);
+    max-width: 16ch;
+  }
+  .lede {
+    font-size: clamp(18px, 1.6vw, 20px);
+    margin: 18px 0 24px;
+    max-width: 52ch;
+  }
+  .nums {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+  .nums div {
+    border-top: 6px solid var(--ink);
+    padding-top: 8px;
+  }
+  .nums dd {
+    margin: 0;
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .nums dd.first {
+    color: var(--red);
+  }
+  .nums dt {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--grey);
+  }
+  .shot {
+    margin-top: clamp(32px, 4vw, 56px);
+    width: 100%;
+    border: 2px solid var(--ink);
+  }
+  .shot-cap {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--grey);
+  }
+  @media (max-width: 900px) {
+    .head-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .run {
+    display: grid;
+  }
+  .term-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222;
+    color: #a9a9a4;
+    font-size: 13px;
+    padding-left: 20px;
+  }
+  .copy {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    background: #e4002b;
+    color: #fff;
+    font: 600 14px var(--sans);
+    cursor: pointer;
+  }
+  .copy:hover {
+    background: #fff;
+    color: #111;
+  }
+  .where {
+    font-size: 20px;
+    margin: 36px 0 12px;
+  }
+  .files {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .files li {
+    display: grid;
+    grid-template-columns: minmax(0, 16em) minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .files a {
+    overflow-wrap: anywhere;
+  }
+  .files code {
+    font-size: 14px;
+  }
+  .files span {
+    color: var(--grey);
+  }
+  @media (max-width: 600px) {
+    .files li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .strip {
+    margin-top: 20px;
+    max-width: 260px;
+  }
+
+  .next {
+    display: block;
+    padding-block: 24px 0;
+  }
+  .next a {
+    display: block;
+    border-top: 6px solid var(--ink);
+    padding-top: 16px;
+    text-decoration: none;
+  }
+  .next span {
+    display: block;
+    font-size: 15px;
+    color: var(--grey);
+  }
+  .next strong {
+    display: block;
+    margin-top: 4px;
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .next a:hover strong {
+    color: var(--red);
+  }
 </style>
