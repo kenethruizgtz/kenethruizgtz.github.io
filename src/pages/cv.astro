@@ -1,0 +1,174 @@
+---
+// Printable CV. The PDF at /keneth-ruiz-cv.pdf is printed from this page
+// (scripts/build-cv-pdf.mjs). No phone numbers on purpose: contact is email or LinkedIn.
+import '@fontsource-variable/inter';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keneth Ruiz — CV</title>
+    <meta name="description" content="CV of Keneth Ruiz, software engineer building LLM agents with evals. Madrid." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <nav class="bar no-print">
+      <a href="/">← kenethruizgtz.github.io</a>
+      <a href="/keneth-ruiz-cv.pdf" class="dl">Download PDF</a>
+    </nav>
+    <main class="page">
+      <header>
+        <div>
+          <h1>Keneth Ruiz</h1>
+          <p class="role">Software Engineer · Full-stack &amp; AI Agents</p>
+        </div>
+        <p class="contact">
+          Madrid, Spain<br />
+          <a href="mailto:keneth.r2studio@gmail.com">keneth.r2studio@gmail.com</a><br />
+          <a href="https://kenethruizgtz.github.io">kenethruizgtz.github.io</a>{" · "}<a href="https://github.com/kenethruizgtz">github.com/kenethruizgtz</a><br />
+          <a href="https://www.linkedin.com/in/keneth-ruiz-9b10241b0/">linkedin.com/in/keneth-ruiz-9b10241b0</a><br />
+          Spanish (native) · English (professional) · French (fluent)
+        </p>
+      </header>
+
+      <p class="summary">
+        Software engineer with 4+ years of experience building full-stack apps, with a recent focus on putting LLM agents
+        into real operations. I work remotely for Burlingame Studios (San Francisco) and run R2 Studio, my own studio where I
+        help companies add AI agents and automations to their work. Currently doing an MSc in Applied Artificial Intelligence
+        at Universidad Carlos III de Madrid. I also teach software development at UFM.
+      </p>
+
+      <section>
+        <h2>Experience</h2>
+
+        <div class="job">
+          <div class="head"><p><strong>Burlingame Studios</strong> | Software Engineer</p><span>Remote (San Francisco) | Oct 2023 – Present</span></div>
+          <ul>
+            <li>Built an <strong>AI-powered CMS</strong> (Angular, NestJS) that cut artist content workflows from <strong>~1 week to less than 1 day</strong>. It uses LLMs to validate and tag content automatically, so artists depend much less on engineering.</li>
+            <li>Integrated <strong>AI coding agents (Claude Code)</strong> into our engineering workflow for code review, test generation, e2e validation and production log analysis. We now ship faster and solve incidents faster.</li>
+            <li>Develop live-ops features end-to-end for Garden Joy on a <strong>.NET 8 / C#</strong> backend on AWS (<strong>DynamoDB, Lambda, SQS, Redis</strong>): reward systems, events, co-op and multi-week minigames.</li>
+            <li>Built data pipelines for <strong>20+ game entities</strong>, reducing deployment and data inconsistency issues.</li>
+            <li>Fix production incidents that affect live players: <strong>50+ fixes per month</strong> with a <strong>~90% resolution rate</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="head"><p><strong>R2 Studio</strong> | Founder, Freelance AI Engineer</p><span>Remote | Aug 2024 – Present</span></div>
+          <p class="note">My own studio. I help companies integrate AI agents and automations into their processes. Clients include U3 Tech and Vudy.</p>
+          <ul>
+            <li>Built <strong>AI agents and chatbots</strong> for clients, <strong>document extraction</strong> with LLMs to read invoices and PDFs, and <strong>LLM automations</strong> to remove manual work.</li>
+            <li>Deployed <strong>Grafana</strong> on <strong>AWS EC2</strong> with Docker for <strong>100k+ API logs per month</strong>. 15+ dashboards cut incident response ~50%.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="head"><p><strong>Universidad Francisco Marroquín (UFM)</strong> | Lead Professor</p><span>Guatemala | Jun 2024 – Present</span></div>
+          <ul>
+            <li>Teaching <strong>Software Product Development</strong> (Jul – Nov 2026). Students build a product in teams with Scrum, from the business idea to deploying it on AWS: MVP, databases, <strong>Docker, CI/CD</strong>, cloud costs and testing.</li>
+            <li>Also taught Introduction to Software Development, Full-Stack Web Development and Programming I, and was a TA for Data Structures &amp; Algorithms. <strong>30 to 50 students per course</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="head"><p><strong>Previous experience</strong></p><span>Jan 2022 – Sep 2023</span></div>
+          <ul>
+            <li><strong>Banco Agromercantil (BAM)</strong>, Data Analyst Intern: Excel macros for 100+ PDFs/month and Power BI dashboards. Cut reporting time ~60%.</li>
+            <li><strong>STT Logistics Group</strong>, Software Developer: optimized a Flask API for 500+ daily users (~50% faster). Email system for 1,000+ emails/week.</li>
+            <li><strong>Digital Acceleration Partners</strong> (Costa Rica), Software Developer: client projects with APIs, ReactJS, Web3 and WordPress.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Open-source agent portfolio</h2>
+        <p class="note">
+          8 LLM agents with eval suites, published with every case and transcript at{" "}
+          <a href="https://kenethruizgtz.github.io">kenethruizgtz.github.io</a>. The model talks; code decides anything
+          that costs money or can’t be undone; a human owns the exceptions.
+        </p>
+        <ul>
+          <li><strong>Insurance claims agent</strong>: router + tool-using specialists, rule-based human handoff, PII never reaches the model. <strong>50/50</strong> evals, <strong>0</strong> PII leaks, ≈ $0.04 per conversation.</li>
+          <li><strong>Accounts-payable digital worker</strong>: invoice extraction + 3-way match against PO and goods received. <strong>240/240</strong> fields, <strong>0</strong> wrong approvals.</li>
+          <li><strong>Retention, returns, collections, rental and freight voice agents</strong>: commercial policy enforced in code, LLM-simulated customers. <strong>210/210</strong> eval cases across all eight.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="job">
+          <div class="head"><p><strong>Universidad Carlos III de Madrid (UC3M)</strong> | MSc in Applied Artificial Intelligence</p><span>Madrid | Sep 2026 – Jun 2027</span></div>
+          <p class="note"><strong>Courses:</strong> Machine Learning, Neural Networks, Deep Learning, Natural Language Processing, Reinforcement Learning, Agents and Multi-Agent Systems, Evolutionary Computation, Knowledge Representation and Reasoning, Automated Planning, Computer Vision, Semantic Web and Search Engines, AI in Finance, AI Entrepreneurship, Ethical and Legal Implications of AI.</p>
+          <ul>
+            <li>Evolved a car driving controller with <strong>CMA-ES</strong> (Python): <strong>56% more distance</strong> than the baseline, no crashes on 850+ tracks.</li>
+            <li>Wrote a <strong>genetic algorithm from scratch</strong> (NumPy only) to place antennas in a network: 8% above the best known solution.</li>
+            <li>Team project: multi-agent simulation in <strong>GAMA</strong> where agents ask for and trade resources using <strong>FIPA protocols</strong>.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="head"><p><strong>Universidad Francisco Marroquín (UFM)</strong> | BSc Software Engineering (Data Science minor)</p><span>Guatemala | 2021 – 2024</span></div>
+          <p class="note">Exchange semester at UFM Madrid (2022). Guest speaker at the UFM Artificial Intelligence Club (2024).</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <dl class="skills">
+          <dt>AI</dt><dd>LLM APIs, AI agents, chatbots, evals, structured outputs, LangChain, Claude Code, document extraction with LLMs</dd>
+          <dt>Languages</dt><dd>TypeScript, Python, C# (.NET 8), JavaScript, SQL</dd>
+          <dt>Frontend</dt><dd>Angular, RxJS, NgRx, Ag-Grid, React, Next.js</dd>
+          <dt>Backend</dt><dd>Node.js, NestJS (microservices), Express.js, .NET 8, Flask, FastAPI</dd>
+          <dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, DynamoDB, SQLite, Redis, Bull</dd>
+          <dt>Cloud &amp; DevOps</dt><dd>AWS (ECS, EC2, S3, IAM, VPC, CloudWatch, Lambda, SQS), Docker, Docker Compose, GitHub Actions, Grafana</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Other</h2>
+        <p class="note">Volunteer and cultural mentor at AFS Intercultural Programs (2019 – today). Medical translator, Jesuit social outreach program, Totonicapán (2020). Exchange student in Nantes, France (2019) and Indiana, USA (2016). CS50, Harvard. Triathlon and distance running.</p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @page { size: A4; margin: 12mm 13mm; }
+  * { box-sizing: border-box; }
+  html { background: #e9e8e3; }
+  body { margin: 0; font-family: 'Inter Variable', system-ui, sans-serif; color: #141414; font-size: 10pt; line-height: 1.38; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .bar { max-width: 210mm; margin: 0 auto; padding: 16px 4px; display: flex; justify-content: space-between; font-size: 13px; }
+  .bar a:hover { text-decoration: underline; }
+  .dl { background: #141414; color: #c8f169; padding: 6px 12px; border-radius: 999px; }
+  .page { max-width: 210mm; margin: 0 auto 40px; background: #fff; padding: 14mm 14mm; box-shadow: 0 2px 18px rgba(0,0,0,.08); }
+  header { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid #141414; padding-bottom: 10px; }
+  h1 { font-size: 26pt; margin: 0; letter-spacing: -0.02em; line-height: 1; }
+  .role { margin: 6px 0 0; font-size: 12pt; }
+  .contact { margin: 0; text-align: right; font-size: 9pt; line-height: 1.45; }
+  .contact a { border-bottom: 1px solid #c8d8a0; }
+  .summary { margin: 10px 0 4px; }
+  section { margin-top: 10px; }
+  h2 { break-after: avoid; font-size: 9.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #444; border-bottom: 1px solid #bbb; padding-bottom: 2px; margin: 0 0 6px; }
+  .job { margin-bottom: 7px; break-inside: avoid; }
+  h2 + .job { break-before: avoid; }
+  .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .head p { margin: 0; font-size: 10.5pt; }
+  .head span { font-size: 9pt; color: #444; white-space: nowrap; }
+  .note { margin: 2px 0; color: #444; }
+  ul { margin: 3px 0 0; padding-left: 16px; }
+  li { margin-bottom: 1.5px; }
+  .skills { display: grid; grid-template-columns: 110px 1fr; gap: 2px 10px; margin: 0; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+  @media print {
+    html { background: #fff; }
+    .no-print { display: none; }
+    .page { box-shadow: none; padding: 0; margin: 0; max-width: none; }
+  }
+  @media (max-width: 700px) {
+    header { flex-direction: column; } .contact { text-align: left; }
+    .head { flex-direction: column; gap: 0; } .head span { white-space: normal; }
+    .page { padding: 20px; }
+  }
+</style>
