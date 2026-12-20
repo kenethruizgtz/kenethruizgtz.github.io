@@ -1,7 +1,7 @@
 ---
 title: The model never needs the DNI
 description: A placeholder vault that keeps personal identifiers out of every LLM call — and an eval that counts leaks.
-date: 2026-12-19
+date: 2026-12-20
 ---
 
 In the [claims agent](/work/claims-agent/), customers give their DNI, phone number, IBAN and policy number in free text. The agent needs those values to call the insurer's API. The model does not need to *see* them.

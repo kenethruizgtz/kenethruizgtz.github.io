@@ -1,7 +1,7 @@
 ---
 title: 53 of 58 eval failures were fixed outside the prompt
 description: What first runs across eight agent eval suites actually caught — and why I now read every failure before touching the prompt.
-date: 2026-12-18
+date: 2026-12-20
 ---
 
 I keep a log of what each eval suite caught before it went green. Across eight agents there were 58 failing cases, and only 5 of them were fixed by rewording the agent's instructions. The other 53 were fixed in my test data, my simulator, my tool schemas, my policy code or my fact checker.

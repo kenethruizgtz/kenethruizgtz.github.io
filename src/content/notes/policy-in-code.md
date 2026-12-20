@@ -1,7 +1,7 @@
 ---
 title: Put the policy in code, not in the prompt
 description: Across eight production-style agents, the rule that mattered most was deciding which decisions the model is never allowed to make.
-date: 2026-12-16
+date: 2026-12-20
 ---
 
 Every agent I've built this year has the same shape: the model talks and picks tools; code decides anything that costs money, touches personal data or can't be undone.
