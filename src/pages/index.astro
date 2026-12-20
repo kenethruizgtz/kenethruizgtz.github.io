@@ -145,26 +145,79 @@ const principles = [
 
   <section class="section" id="about">
     <div class="wrap about">
-      <div>
+      <div class="who">
+        <img src="/keneth.jpg" alt="Keneth Ruiz" width="240" height="240" loading="lazy" />
         <h2 class="serif">About</h2>
+        <p class="eyebrow">Madrid · from Guatemala<br />Spanish · English · French</p>
       </div>
-      <div class="prose">
-        <p>
-          I’m Keneth, a software engineer from Guatemala based in Madrid. I’m doing a Master’s in Applied AI at UC3M and
-          work as a software engineer at BGame Studios, where I build backend services for live games.
-        </p>
-        <p>
-          My focus is applied LLM engineering for operations: agents that handle customer conversations and back-office
-          documents in Spanish, English and German, inside the constraints of GDPR and the EU AI Act. I care about the
-          boring parts — policies, evals, audit trails, cost per conversation — because that’s what decides whether an
-          agent gets switched on.
-        </p>
+      <div>
+        <div class="prose">
+          <p>
+            I’m Keneth, a software engineer with 4+ years building full-stack products, now focused on putting LLM agents
+            into real operations. I work remotely for Burlingame Studios in San Francisco, run R2 Studio, my own AI
+            engineering practice, and I’m doing an MSc in Applied AI at UC3M. I also teach software product development at UFM.
+          </p>
+          <p>
+            I care about the boring parts — policies, evals, audit trails, cost per conversation — because that’s what
+            decides whether an agent gets switched on.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <span class="when">Oct 2023 — now</span>
+            <div>
+              <h3>Software Engineer · Burlingame Studios <span>remote, San Francisco</span></h3>
+              <ul>
+                <li>Built an AI-powered CMS (Angular, NestJS) where LLMs validate and tag content: artist workflows went from ~1 week to under 1 day.</li>
+                <li>Brought AI coding agents (Claude Code) into the team’s review, test generation, e2e validation and production log analysis.</li>
+                <li>Live-ops features end to end for Garden Joy on .NET 8 / C# on AWS (DynamoDB, Lambda, SQS, Redis); 50+ production fixes a month at ~90% resolution.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="when">Aug 2024 — now</span>
+            <div>
+              <h3>Founder, AI engineer · R2 Studio <span>remote</span></h3>
+              <ul>
+                <li>AI agents, chatbots and LLM document extraction (invoices, PDFs) for clients including U3 Tech and Vudy.</li>
+                <li>Grafana on AWS EC2 for 100k+ API logs a month; 15+ dashboards cut incident response ~50%.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="when">Jun 2024 — now</span>
+            <div>
+              <h3>Lead Professor · Universidad Francisco Marroquín</h3>
+              <ul>
+                <li>Software Product Development: teams take a product from idea to AWS with Scrum, Docker, CI/CD and testing. 30–50 students per course.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="when">2022 — 2023</span>
+            <div>
+              <h3>Earlier</h3>
+              <ul>
+                <li>Software developer at STT Logistics Group (Flask API for 500+ daily users, ~50% faster) and Digital Acceleration Partners; data analyst intern at Banco Agromercantil.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="sub">Education</h3>
+        <ul class="edu">
+          <li><strong>MSc Applied Artificial Intelligence</strong> · Universidad Carlos III de Madrid · 2026 — 2027</li>
+          <li><strong>BSc Software Engineering</strong>, Data Science minor · Universidad Francisco Marroquín · 2021 — 2024</li>
+        </ul>
+
         <p class="stack">
-          <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">Node / Fastify</span><span class="tag">Postgres + pgvector</span><span class="tag">Redis / BullMQ</span><span class="tag">Claude API</span><span class="tag">pytest</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span>
+          <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">C# / .NET 8</span><span class="tag">FastAPI</span><span class="tag">NestJS</span><span class="tag">Angular</span><span class="tag">React / Next.js</span><span class="tag">PostgreSQL</span><span class="tag">DynamoDB</span><span class="tag">Redis</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Claude API</span><span class="tag">pytest</span>
         </p>
         <div class="cta">
           <a class="btn primary" href="mailto:keneth.r2studio@gmail.com">keneth.r2studio@gmail.com</a>
-          <a class="btn" href="https://github.com/kenethruizgtz">github.com/kenethruizgtz ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/keneth-ruiz-9b10241b0/">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/kenethruizgtz">GitHub ↗</a>
         </div>
       </div>
     </div>
@@ -239,8 +292,21 @@ const principles = [
   .nd { color: var(--muted); font-size: 15px; }
   @media (max-width: 560px) { .notes a { grid-template-columns: 1fr; } .notes time { grid-row: auto; } }
 
-  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
-  .about h2 { font-size: clamp(34px, 4.5vw, 52px); }
+  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+  .about h2 { font-size: clamp(34px, 4.5vw, 52px); margin: 22px 0 8px; }
+  .who { position: sticky; top: 90px; align-self: start; }
+  .who img { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--line-2); filter: grayscale(0.15); }
+  .timeline { list-style: none; padding: 0; margin: 36px 0; border-left: 1px solid var(--line-2); }
+  .timeline > li { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 0 0 26px 22px; position: relative; }
+  .timeline > li::before { content: ''; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 2px; background: var(--pass); }
+  .when { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; }
+  .timeline h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .timeline h3 span { font-weight: 400; color: var(--faint); font-size: 14px; }
+  .timeline ul { margin: 8px 0 0; padding-left: 18px; color: #cfcdc4; font-size: 15px; }
+  .timeline ul li { margin-bottom: 4px; }
+  .sub { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+  .edu { list-style: none; padding: 0; margin: 0 0 24px; color: #cfcdc4; font-size: 15px; display: grid; gap: 6px; }
+  @media (max-width: 640px) { .timeline > li { grid-template-columns: 1fr; gap: 4px; } }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; }
-  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } .who { position: static; } }
 </style>
