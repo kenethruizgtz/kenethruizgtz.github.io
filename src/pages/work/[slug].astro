@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import Iterations from '../../components/Iterations.astro';
+import EvalStrip from '../../components/EvalStrip.astro';
+import EvalExplorer from '../../components/EvalExplorer.astro';
+import { evalsFor } from '../../lib/evals';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: work[(i + 1) % work.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const run = evalsFor(entry.id);
+const { Content } = await render(entry);
+const repoUrl = `https://github.com/kenethruizgtz/${d.repo}`;
+---
+
+<Base title={`${d.title} — Keneth Ruiz`} description={d.oneLiner}>
+  <article>
+    <header class="head">
+      <div class="wrap">
+        <a href="/#work" class="eyebrow back">← All work</a>
+        <p class="eyebrow">{d.domain}</p>
+        <h1 class="serif">{d.title}</h1>
+        <p class="lede">{d.oneLiner}</p>
+        <div class="cta">
+          <a class="btn primary" href={repoUrl}>Code on GitHub ↗</a>
+          <a class="btn" href="#evals">Browse {run.total} eval cases</a>
+        </div>
+        <div class="tags">{d.stack.map((s) => <span class="tag">{s}</span>)}</div>
+        <dl class="metrics">
+          {d.metrics.map((m) => (
+            <div><dt>{m.label}</dt><dd>{m.value}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>Who decides what</h2></div>
+        <Pipeline steps={d.pipeline} />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two">
+        <div>
+          <h2 class="serif h2">From first run to final</h2>
+          <p class="muted">{d.evalNote}</p>
+        </div>
+        <div>
+          <Iterations items={d.iterations} />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two">
+        <div class="aside">
+          <p class="eyebrow">Case study</p>
+        </div>
+        <div class="prose"><Content /></div>
+      </div>
+    </section>
+
+    <section class="section" id="evals">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Every case, every transcript</h2>
+          <EvalStrip cases={run.cases} size={12} href="" label={d.title} />
+        </div>
+        <EvalExplorer run={run} />
+      </div>
+    </section>
+
+    <section class="section nextp">
+      <div class="wrap">
+        <a href={`/work/${next.id}/`} class="next">
+          <span class="eyebrow">Next case study</span>
+          <span class="serif nt">{next.data.title} →</span>
+        </a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .head { padding: 72px 0 64px; }
+  .back { text-decoration: none; display: inline-block; margin-bottom: 28px; }
+  .back:hover { color: var(--pass); }
+  h1 { font-size: clamp(44px, 6.5vw, 84px); margin: 14px 0 20px; max-width: 18ch; line-height: 1; }
+  .lede { font-size: 20px; color: #cfcdc4; max-width: 60ch; margin: 0 0 28px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .metrics {
+    margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .metrics div { background: var(--bg-2); padding: 18px 20px; display: flex; flex-direction: column-reverse; gap: 6px; }
+  .metrics dt { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .metrics dd { margin: 0; font-family: var(--serif); font-size: 38px; line-height: 1; }
+  @media (max-width: 760px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+  .two { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 24px; } }
+  .h2 { font-size: clamp(30px, 3.6vw, 42px); margin-bottom: 14px; }
+  .muted { color: var(--muted); font-size: 15px; margin: 0; }
+  .aside { position: sticky; top: 90px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .next { display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
+  .nt { font-size: clamp(30px, 4vw, 48px); }
+  .next:hover .nt { color: var(--pass); }
+</style>

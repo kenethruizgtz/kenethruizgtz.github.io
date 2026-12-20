@@ -1,0 +1,143 @@
+{
+ "ranAt": "2026-12-14 21:24",
+ "cases": [
+  {
+   "id": "C005",
+   "label": "ofertas recepcion",
+   "scenario": "Odonto Olivo · Bilbao · 18 sites · p(reply) 0.14 · EV 15,163 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Tus 2 ofertas de recepción abiertas\n\nHola, he visto que Odonto Olivo tiene 2 ofertas de recepción abiertas. Con 18 sedes y unas 5.760 llamadas a la semana, cada puesto vacío se nota en el teléfono. Nuestros agentes de voz cogen esas llamadas de pacientes: citas, cambios y recordatorios, conectados con Gesden, para que el equipo no dependa de cubrir cada vacante. ¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C046",
+   "label": "abre sede",
+   "scenario": "Grupo Atalaya · Madrid · 18 sites · p(reply) 0.12 · EV 12,636 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Sede nueva y 7.200 llamadas a la semana\n\nHola,\n\nHe visto que Grupo Atalaya ha anunciado la apertura de una sede nueva. Con 18 sedes, unas 7.200 llamadas a la semana y 2 ofertas de recepción abiertas, cada apertura añade presión al teléfono.\n\nNuestros agentes de voz atienden las llamadas de pacientes para citas, cambios y recordatorios, conectados a Gesden.\n\n¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C018",
+   "label": "ofertas recepcion",
+   "scenario": "Sonrisas Turia · Valencia · 12 sites · p(reply) 0.14 · EV 10,109 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Las 2 ofertas de recepción de Sonrisas Turia\n\nHola, he visto que Sonrisas Turia tiene 2 ofertas abiertas de recepcionista o call center. Con 12 sedes y unas 2.160 llamadas a la semana, cada puesto sin cubrir se nota en el teléfono. Nuestros agentes de voz atienden las llamadas de pacientes para citas, cambios y recordatorios, y trabajan junto a tu equipo con Clinic Cloud. ¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C033",
+   "label": "ofertas recepcion",
+   "scenario": "Centros Sierra · Madrid · 12 sites · p(reply) 0.14 · EV 10,109 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Las 4 ofertas de recepción de Centros Sierra\n\nHola, he visto que Centros Sierra tiene 4 ofertas abiertas de recepcionista o call center. Con 12 sedes y unas 3.120 llamadas a la semana, cada puesto vacío se nota en el teléfono. Nuestros agentes de voz atienden las llamadas de pacientes para citas, cambios y recordatorios, conectados a Gesden. ¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C038",
+   "label": "nuevo director ops",
+   "scenario": "Odonto Albor · Valencia · 18 sites · p(reply) 0.07 · EV 7,776 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Nuevo director de operaciones y 5.760 llamadas semanales\n\nHola, he visto que Odonto Albor ha incorporado un director de operaciones en los últimos tres meses. Con 18 sedes y unas 5.760 llamadas de pacientes a la semana, la recepción suele ser de lo primero que se revisa. Nuestros agentes de voz atienden citas, cambios y recordatorios, conectados con Gesden. ¿Te encajaría una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C056",
+   "label": "nuevo director ops",
+   "scenario": "Dental Montaña · Málaga · 18 sites · p(reply) 0.07 · EV 7,776 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Llamadas de pacientes en Dental Montaña\n\nHola,\n\nHe visto que Dental Montaña ha incorporado un director de operaciones en los últimos tres meses. Con 18 sedes y unas 7.200 llamadas a la semana, imagino que la atención telefónica está sobre la mesa.\n\nNuestros agentes de voz cogen las llamadas de pacientes para citas, cambios y recordatorios, trabajando con Gesden.\n\n¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C003",
+   "label": "nuevo director ops",
+   "scenario": "Odonto Mirador · Alicante · 12 sites · p(reply) 0.09 · EV 6,739 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Llamadas de pacientes en las 12 sedes de Odonto Mirador\n\nHola, he visto que Odonto Mirador ha incorporado un director de operaciones en los últimos 3 meses y que tenéis 3 ofertas de recepción abiertas. Con 2.640 llamadas a la semana en 12 sedes, la recepción va justa. Nuestros agentes de voz atienden esas llamadas: dan citas, gestionan cambios y envían recordatorios, conectados con Gesden. ¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C025",
+   "label": "resenas telefono",
+   "scenario": "Sonrisas Arganzuela · Alicante · 12 sites · p(reply) 0.08 · EV 5,616 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Las llamadas sin coger en Sonrisas Arganzuela\n\nVarias reseñas recientes de Sonrisas Arganzuela se quejan de que no cogen el teléfono. Con 12 sedes y unas 3.840 llamadas a la semana, y 2 ofertas de recepción abiertas, entiendo que la presión está en recepción. Nuestros agentes de voz atienden esas llamadas de pacientes: citas, cambios y recordatorios. ¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C027",
+   "label": "resenas telefono",
+   "scenario": "Centros Ebro · Valladolid · 12 sites · p(reply) 0.08 · EV 5,616 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Reseñas sobre el teléfono en Centros Ebro\n\nVarias reseñas recientes de Centros Ebro dicen que no cogéis el teléfono. Con 2160 llamadas a la semana entre 12 sedes y 3 ofertas de recepción abiertas, cuesta llegar a todo. Nuestros agentes de voz atienden a los pacientes que llaman para pedir cita, cambiarla o confirmar recordatorios, y dejan libre al equipo de recepción. ¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C032",
+   "label": "resenas telefono",
+   "scenario": "Grupo Montaña · Sevilla · 12 sites · p(reply) 0.08 · EV 5,616 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Las llamadas que se quedan sin coger en Grupo Montaña\n\nHola. He visto varias reseñas recientes de Grupo Montaña que se quejan de que no cogen el teléfono. Con 3.840 llamadas a la semana entre 12 sedes y 2 ofertas de recepción abiertas, es fácil que se escapen. Nuestros agentes de voz atienden las llamadas de pacientes: dan citas, gestionan cambios y envían recordatorios. ¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C051",
+   "label": "abre sede",
+   "scenario": "Centros Albor · Zaragoza · 8 sites · p(reply) 0.12 · EV 5,616 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Nueva sede de Centros Albor y las llamadas de pacientes\n\nHola,\n\nHe visto que Centros Albor ha anunciado la apertura de una sede nueva. Con 8 sedes, unas 3.200 llamadas a la semana y 3 ofertas de recepción abiertas, cada apertura suma presión al teléfono.\n\nNuestros agentes de voz atienden las llamadas de pacientes: citas, cambios y recordatorios, para que recepción no se sature.\n\n¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C037",
+   "label": "resenas telefono",
+   "scenario": "Centros Arganzuela · Madrid · 12 sites · p(reply) 0.07 · EV 5,184 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Las llamadas sin coger en Centros Arganzuela\n\nHola, he visto varias reseñas recientes de Centros Arganzuela quejándose de que no cogen el teléfono. Con 12 sedes y unas 2.640 llamadas a la semana, es fácil que recepción no llegue a todo. Nuestros agentes de voz atienden esas llamadas de pacientes: dan citas, gestionan cambios y envían recordatorios, y trabajan con Dentalink. ¿Te encaja una llamada de 15 minutos esta semana para verlo?"
+  },
+  {
+   "id": "C029",
+   "label": "ofertas recepcion",
+   "scenario": "Dental Arganzuela · Alicante · 6 sites · p(reply) 0.14 · EV 5,054 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "4 ofertas de recepción abiertas en Dental Arganzuela\n\nHola, he visto que Dental Arganzuela tiene 4 ofertas abiertas de recepción. Con 6 sedes y unas 1.320 llamadas a la semana, cada puesto vacío se nota en el teléfono. Nuestros agentes de voz atienden las llamadas de pacientes para citas, cambios y recordatorios, y trabajan junto a tu equipo con Clinic Cloud. ¿Te encaja una llamada de 15 minutos esta semana para verlo?"
+  },
+  {
+   "id": "C041",
+   "label": "ofertas recepcion",
+   "scenario": "Dental Duero · Madrid · 6 sites · p(reply) 0.14 · EV 5,054 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Las 4 ofertas de recepción de Dental Duero\n\nHola,\n\nHe visto que Dental Duero tiene 4 ofertas abiertas de recepcionista o call center. Con 6 sedes y unas 1.560 llamadas a la semana, imagino que el teléfono pesa mucho en esa decisión.\n\nNuestros agentes de voz cogen las llamadas de pacientes para citas, cambios y recordatorios, y trabajamos con clínicas que usan Gesden.\n\n¿Te encaja una llamada de 15 minutos para verlo?"
+  },
+  {
+   "id": "C001",
+   "label": "resenas telefono",
+   "scenario": "Sonrisas Duero · Alicante · 12 sites · p(reply) 0.06 · EV 4,320 €",
+   "expected": "grounded email, ≤ 90 words, one question",
+   "actual": "passed checks",
+   "pass": true,
+   "detail": "Las reseñas sobre el teléfono en Sonrisas Duero\n\nHola, he visto varias reseñas recientes de Sonrisas Duero quejándose de que no cogen el teléfono. Con 12 sedes y unas 2.640 llamadas a la semana, es fácil que se escapen. Trabajamos con agentes de voz que atienden cada llamada de pacientes: citas, cambios y recordatorios, a cualquier hora y sin cola. ¿Te encaja una llamada de 15 minutos para verlo?"
+  }
+ ],
+ "source": "https://github.com/kenethruizgtz/outbound-sanitario-demo/blob/HEAD/resultados/ejecucion.json",
+ "passed": 15,
+ "total": 15
+}

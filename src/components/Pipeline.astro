@@ -1,0 +1,39 @@
+---
+interface Step { step: string; owner: 'model' | 'code' | 'human'; note: string }
+interface Props { steps: Step[] }
+const { steps } = Astro.props;
+---
+<figure class="pipe">
+  <ol>
+    {steps.map((s, i) => (
+      <li class={s.owner}>
+        <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+        <span class="owner">{s.owner}</span>
+        <strong>{s.step}</strong>
+        <span class="note">{s.note}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption>
+    <span class="key model">model</span> talks and reads ·
+    <span class="key code">code</span> decides ·
+    <span class="key human">human</span> owns the exceptions
+  </figcaption>
+</figure>
+<style>
+  .pipe { margin: 0; }
+  ol {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  li { background: var(--bg-2); padding: 16px 14px 18px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  li::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--c); }
+  li.model { --c: var(--model); } li.code { --c: var(--code); } li.human { --c: var(--human); }
+  .idx { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  .owner { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c); }
+  strong { font-weight: 600; font-size: 15px; line-height: 1.3; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  figcaption { margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .key::before { content: '■ '; } .key.model { color: var(--model); } .key.code { color: var(--code); } .key.human { color: var(--human); }
+</style>

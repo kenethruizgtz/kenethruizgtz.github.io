@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Notes — Keneth Ruiz" description="Short write-ups on building LLM agents that hold up in production: policies, evals, personal data.">
+  <section class="wrap page">
+    <p class="eyebrow">Notes · <a href="/rss.xml">RSS</a></p>
+    <h1 class="serif">Things I learned building agents.</h1>
+    <ul>
+      {notes.map((n) => (
+        <li>
+          <a href={`/notes/${n.id}/`}>
+            <time datetime={n.data.date.toISOString()}>{fmt(n.data.date)}</time>
+            <span class="t serif">{n.data.title}</span>
+            <span class="d">{n.data.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  .page { padding: 80px 24px 120px; }
+  h1 { font-size: clamp(42px, 6vw, 76px); margin: 16px 0 48px; max-width: 16ch; }
+  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: 130px 1fr; gap: 4px 24px; padding: 24px 0; text-decoration: none; }
+  time { font-family: var(--mono); font-size: 12px; color: var(--faint); padding-top: 8px; grid-row: span 2; }
+  .t { font-size: 30px; line-height: 1.15; }
+  a:hover .t { color: var(--pass); }
+  .d { color: var(--muted); }
+  @media (max-width: 560px) { a { grid-template-columns: 1fr; } time { grid-row: auto; } }
+</style>

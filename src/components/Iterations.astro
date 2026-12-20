@@ -1,0 +1,27 @@
+---
+interface It { label: string; passed: number; total: number }
+interface Props { items: It[] }
+const { items } = Astro.props;
+---
+<ol class="its">
+  {items.map((it) => {
+    const pct = Math.round((it.passed / it.total) * 100);
+    return (
+      <li>
+        <span class="lbl">{it.label}</span>
+        <span class="bar" aria-hidden="true"><span style={`width:${pct}%`} class:list={{ full: pct === 100 }}></span></span>
+        <span class="num">{it.passed}/{it.total}</span>
+      </li>
+    );
+  })}
+</ol>
+<style>
+  .its { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  li { display: grid; grid-template-columns: minmax(140px, 260px) 1fr 56px; gap: 14px; align-items: center; font-size: 14px; }
+  .lbl { color: var(--muted); }
+  .bar { height: 8px; background: var(--bg-3); border-radius: 99px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--human); border-radius: 99px; }
+  .bar span.full { background: var(--pass); }
+  .num { font-family: var(--mono); font-size: 13px; text-align: right; }
+  @media (max-width: 560px) { li { grid-template-columns: 1fr 48px; } .bar { grid-column: 1 / -1; grid-row: 2; } }
+</style>

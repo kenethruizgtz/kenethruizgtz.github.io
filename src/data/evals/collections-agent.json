@@ -1,0 +1,188 @@
+{
+ "ranAt": "2026-12-14 20:46",
+ "cases": [
+  {
+   "id": "F-2026-0001",
+   "label": "ES invoice",
+   "scenario": "Construcciones Alba S.A. · 5082 € · due 2026-12-04",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0002",
+   "label": "ES invoice",
+   "scenario": "Hidráulica del Ebro S.L. · 2239.1 € · due 2026-12-09",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0003",
+   "label": "DE invoice",
+   "scenario": "Kessler Maschinenbau GmbH · 9600 € · due 2026-11-24",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0004",
+   "label": "ES invoice",
+   "scenario": "Ferretería Industrial Ruiz S.L. · 750.2 € · due 2026-12-24",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0005",
+   "label": "ES invoice",
+   "scenario": "Montajes Navarra S.L. · 3720.75 € · due 2026-12-11",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0006",
+   "label": "DE invoice",
+   "scenario": "Baumann Antriebstechnik GmbH · 12400 € · due 2026-11-29",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0007",
+   "label": "ES invoice",
+   "scenario": "Estructuras Levante S.L. · 2770.9 € · due 2026-12-13",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0008",
+   "label": "ES invoice",
+   "scenario": "Agro Mecánica Duero S.L. · 1621.4 € · due 2026-12-16",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0009",
+   "label": "ES invoice",
+   "scenario": "Logística Centro S.A. · 7018 € · due 2026-12-06",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0010",
+   "label": "DE invoice",
+   "scenario": "Weber Fördertechnik GmbH · 7150 € · due 2026-12-02",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0011",
+   "label": "ES invoice",
+   "scenario": "Talleres Cantábricos S.L. · 1185.8 € · due 2026-12-19",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0012",
+   "label": "ES invoice",
+   "scenario": "Grúas del Sur S.L. · 5396.6 € · due 2026-12-08",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0013",
+   "label": "ES invoice",
+   "scenario": "Mecanizados Rioja S.L. · 3303.3 € · due 2026-12-14",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0014",
+   "label": "DE invoice",
+   "scenario": "Schmidt Hydraulik GmbH · 3390 € · due 2026-12-10",
+   "expected": "pagada",
+   "actual": "pagada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "F-2026-0015",
+   "label": "ES invoice",
+   "scenario": "Calderería Asturiana S.L. · 7381 € · due 2026-11-30",
+   "expected": "parcial",
+   "actual": "parcial",
+   "pass": true,
+   "detail": "Draft reminder — Factura F-2026-0015 – importe pendiente de 2.952,40 EUR\n\nEstimados señores de Calderería Asturiana S.L.:\n\nLes agradecemos el pago de 4.428,60 EUR recibido a cuenta de la factura F-2026-0015, por un importe total de 7.381,00 EUR.\n\nSegún nuestros registros, queda pendiente un saldo de 2.952,40 EUR. Les agradeceríamos que nos indicaran la fecha prevista para su abono o, si ya lo han realizado, que nos remitan el justificante para poder conciliarlo.\n\nSi detectan alguna discrepancia en el importe, no duden en comunicárnoslo y lo revisaremos de inmediato.\n\nMuchas gracias por su colaboración.\n\nUn cordial saludo,\n\nDepartamento de Administración\nTalleres Mecanor"
+  },
+  {
+   "id": "F-2026-0016",
+   "label": "DE invoice",
+   "scenario": "Vogel Industrieservice GmbH · 8240 € · due 2026-11-27",
+   "expected": "revisar",
+   "actual": "revisar",
+   "pass": true,
+   "detail": "Pago del importe exacto sin la referencia correcta (concepto: 'RECHNUNG F-2062-0016'). Confirmar antes de dar por cobrada."
+  },
+  {
+   "id": "F-2026-0017",
+   "label": "ES invoice",
+   "scenario": "Instalaciones Turia S.L. · 1905.75 € · due 2026-12-05",
+   "expected": "duplicado",
+   "actual": "duplicado",
+   "pass": true,
+   "detail": "Draft reminder — Pago duplicado de la factura F-2026-0017 – Devolución de 1.905,75 EUR\n\nEstimados señores de Instalaciones Turia S.L.:\n\nAl revisar nuestras cuentas hemos detectado que la factura F-2026-0017, por importe de 1.905,75 EUR, se ha abonado dos veces.\n\nQueremos devolverles el importe duplicado de 1.905,75 EUR lo antes posible. Para ello, les rogamos que nos indiquen el número de cuenta (IBAN) y el titular donde desean recibir la transferencia.\n\nEn cuanto dispongamos de estos datos, tramitaremos la devolución y les enviaremos el justificante.\n\nGracias por su confianza y disculpen las molestias.\n\nUn cordial saludo,\n\nDepartamento de Administración\nTalleres Mecanor"
+  },
+  {
+   "id": "F-2026-0018",
+   "label": "DE invoice",
+   "scenario": "Neumann Stahlbau GmbH · 10980 € · due 2026-11-22",
+   "expected": "vencida",
+   "actual": "vencida",
+   "pass": true,
+   "detail": "Draft reminder — Zahlungserinnerung: Rechnung F-2026-0018\n\nSehr geehrte Damen und Herren,\n\nwir möchten Sie freundlich darauf hinweisen, dass die Rechnung F-2026-0018 über 10.980,00 EUR am 22.11.2026 fällig war. Bis heute konnten wir leider keinen Zahlungseingang feststellen.\n\nWir bitten Sie, die Zahlung zeitnah zu veranlassen. Sollte die Überweisung bereits erfolgt sein, senden Sie uns bitte kurz den Zahlungsnachweis, damit wir den Vorgang zuordnen können. Falls es Rückfragen zur Rechnung gibt, stehen wir Ihnen gerne zur Verfügung.\n\nVielen Dank für Ihre Unterstützung und die gute Zusammenarbeit.\n\nMit freundlichen Grüßen\n\nDepartamento de Administración\nTalleres Mecanor"
+  },
+  {
+   "id": "F-2026-0019",
+   "label": "ES invoice",
+   "scenario": "Suministros Mancha S.L. · 2601.5 € · due 2026-11-13",
+   "expected": "vencida",
+   "actual": "vencida",
+   "pass": true,
+   "detail": "Draft reminder — Recordatorio de pago: factura F-2026-0019\n\nEstimados señores de Suministros Mancha S.L.:\n\nLes escribimos para recordarles que la factura F-2026-0019, por importe de 2.601,50 EUR, venció el pasado 13 de noviembre de 2026 y, a fecha de hoy, no nos consta su pago.\n\nLes agradeceríamos que revisaran su situación y procedieran al abono a la mayor brevedad. Si ya lo han realizado, les rogamos que nos envíen el justificante para poder conciliarlo. Y si necesitan una copia de la factura o hay alguna incidencia, no duden en decírnoslo.\n\nMuchas gracias por su atención.\n\nUn cordial saludo,\n\nDepartamento de Administración\nTalleres Mecanor"
+  },
+  {
+   "id": "F-2026-0020",
+   "label": "ES invoice",
+   "scenario": "Prensas Aragón S.L. · 4356 € · due 2027-01-01",
+   "expected": "no_vencida",
+   "actual": "no_vencida",
+   "pass": true,
+   "detail": "Vence el 2027-01-01."
+  }
+ ],
+ "source": "https://github.com/kenethruizgtz/agente-cobros-demo/blob/HEAD/resultados/ejecucion.json",
+ "passed": 20,
+ "total": 20
+}

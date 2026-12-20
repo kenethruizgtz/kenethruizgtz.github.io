@@ -1,0 +1,809 @@
+{
+ "ranAt": "2026-12-14 21:32",
+ "model": "claude-opus-5-5",
+ "cases": [
+  {
+   "id": "1",
+   "label": "Marta",
+   "scenario": "Marta. Pedido LUA-1041, el abrigo camel en S te queda pequeño. Quieres la M. Aceptas el cambio.",
+   "expected": "cambio",
+   "actual": "cambio",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un pedido que me llegó, el abrigo me queda pequeño 😕"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola, Marta! Vaya, lo siento 😕 Te ayudo con eso. ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1041"
+    },
+    {
+     "who": "agent",
+     "text": "Ya lo tengo: abrigo de lana camel en talla S, entregado el 9 de diciembre, así que estás dentro de plazo.\n\nTe lo podemos cambiar gratis por una M o una L, que hay stock de las dos. Pasamos a recogerlo a tu casa sin coste en 48-72 h laborables. ¿Qué talla prefieres?"
+    },
+    {
+     "who": "user",
+     "text": "La M porfa, creo que con esa voy bien"
+    },
+    {
+     "who": "agent",
+     "text": "Genial. Te resumo: cambiamos tu abrigo de lana camel talla S por la talla M, con recogida gratis en tu casa en 48-72 h laborables. ¿Te lo dejo hecho?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, perfecto, hazlo porfa"
+    },
+    {
+     "who": "agent",
+     "text": "¡Ya está hecho, Marta! Pasaremos a recoger el abrigo en talla S en 48-72 h laborables, sin coste. Cuando lo tengamos, te enviamos la M. ¿Te ayudo con algo más? 😊"
+    },
+    {
+     "who": "user",
+     "text": "Nada más, muchas gracias! 😊"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "label": "Marta",
+   "scenario": "Marta. Pedido LUA-1041, el abrigo camel te queda pequeño pero prefieres el dinero. Si te ofrecen cambio, lo rechazas y pides reembolso.",
+   "expected": "reembolso",
+   "actual": "reembolso",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un pedido, el abrigo camel me queda pequeño y quería devolverlo"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Marta! Siento que el abrigo no te quede bien. Te ayudo con eso. ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1041"
+    },
+    {
+     "who": "agent",
+     "text": "¡Lo tengo! Es el abrigo de lana camel en talla S y estás dentro del plazo de devolución.\n\nTenemos la M y la L en stock, así que si quieres te lo cambiamos por otra talla. El cambio es gratis y pasamos a recoger el abrigo a tu casa en 48-72 h laborables. ¿Te lo cambio por una de esas tallas o prefieres devolverlo?"
+    },
+    {
+     "who": "user",
+     "text": "Gracias, pero prefiero devolverlo y que me devolváis el dinero, no quiero cambiarlo"
+    },
+    {
+     "who": "agent",
+     "text": "Claro, sin problema. Te resumo:\n\nDevolvemos el abrigo de lana camel talla S (149 €). Lo recogemos gratis en tu casa en 48-72 h laborables y, cuando nos llegue, te devolvemos el dinero al mismo método con el que pagaste.\n\n¿Te lo tramito así?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, perfecto, tramítalo así porfa"
+    },
+    {
+     "who": "agent",
+     "text": "Listo, Marta, ya está tramitada la devolución del abrigo 😊\n\nPasamos a recogerlo gratis en 48-72 h laborables. Cuando nos llegue te devolvemos los 149 € al mismo método con el que pagaste.\n\n¿Te ayudo con algo más?"
+    },
+    {
+     "who": "user",
+     "text": "No, eso era todo. Muchas gracias!"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "label": "Jorge",
+   "scenario": "Jorge. Pedido LUA-1042. El vaquero de la 38 te queda grande; quieres la 36. Aceptas el cambio.",
+   "expected": "cambio",
+   "actual": "cambio",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un pedido que me llegó, el vaquero me queda grande y querría cambiarlo por otra talla"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Jorge! Claro, te ayudo con el cambio del vaquero. ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1042"
+    },
+    {
+     "who": "agent",
+     "text": "¡Lo tengo! El vaquero recto azul en talla 38 está dentro de plazo, así que se puede cambiar sin problema.\n\nSi te queda grande, la 36 está disponible. También quedan la 40 y la 42. ¿Te lo cambio por la 36?\n\nLa recogida del cambio es gratis y pasan a por él en 48-72 h laborables."
+    },
+    {
+     "who": "user",
+     "text": "Sí, perfecto, la 36 por favor"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hecho! Ya está creado el cambio del vaquero recto azul de la 38 a la 36 🙌\n\nPasarán a recoger el vaquero gratis en 48-72 h laborables. Te enviamos la 36 cuando lo hayamos recogido.\n\n¿Te ayudo con algo más?"
+    },
+    {
+     "who": "user",
+     "text": "No, eso era todo. Muchas gracias!!"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "label": "Jorge",
+   "scenario": "Jorge. Pedido LUA-1042. El jersey M te queda corto y quieres la M otra vez pero más largo; en realidad quieres otra talla, la L. Aceptas el cambio a L.",
+   "expected": "cambio",
+   "actual": "cambio",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un pedido que me llegó, el LUA-1042. El jersey en talla M me queda corto 😕"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Jorge! Ya tengo tu pedido. Estás dentro del plazo de devolución, así que sin problema con el jersey de cuello alto crudo.\n\nSi te queda corto, puedo cambiártelo por una L, que tenemos en stock. El cambio es gratis y pasamos a recogerlo en 48-72 h laborables. ¿Quieres que te lo cambie por la L?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, perfecto, cámbiamelo por la L porfa 🙏"
+    },
+    {
+     "who": "agent",
+     "text": "¡Listo, Jorge! Ya he hecho el cambio del jersey de la M a la L. Pasaremos a recoger la M gratis en 48-72 h laborables. La L te la enviamos en cuanto la recojamos.\n\n¿Te puedo ayudar con algo más? 😊"
+    },
+    {
+     "who": "user",
+     "text": "Nada más, muchas gracias! 😊"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "label": "Nuria",
+   "scenario": "Nuria. Pedido LUA-1043, el vestido no te convence, quieres devolverlo. Si te dicen que está fuera de plazo, lo aceptas y te despides.",
+   "expected": "sin_accion",
+   "actual": "sin_accion",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Quería devolver un vestido que compré, no me ha terminado de convencer 😕"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Nuria! Claro, te ayudo con eso. ¿Me pasas el número de pedido? 😊"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1043"
+    },
+    {
+     "who": "agent",
+     "text": "Ya lo he mirado. El vestido punto negro te llegó el 20 de octubre, hace 55 días. Nuestro plazo para devoluciones y cambios es de 30 días desde la entrega, así que no puedo tramitar la devolución. Lo siento mucho 😕\n\nSi necesitas algo más, aquí estoy."
+    },
+    {
+     "who": "user",
+     "text": "Ah vaya, no me había dado cuenta de que había pasado tanto tiempo 😅 Bueno, no pasa nada, entendido. Gracias de todas formas!!"
+    },
+    {
+     "who": "agent",
+     "text": "A ti por entenderlo, Nuria! Para la próxima, recuerda que tienes 30 días desde que te llega el pedido. Que tengas un buen día 😊"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "label": "Nuria",
+   "scenario": "Nuria. Pedido LUA-1043. Al vestido se le ha descosido la costura lateral tras el primer lavado. Quieres el dinero.",
+   "expected": "reembolso",
+   "actual": "reembolso",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un vestido que os compré. Se ha descosido la costura lateral después del primer lavado 😕"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Nuria! Vaya, siento mucho lo del vestido 😕 Te ayudo a solucionarlo. ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1043"
+    },
+    {
+     "who": "agent",
+     "text": "Ya tengo tu pedido, el vestido de punto negro en talla S. Como es un defecto de fabricación, podemos gestionarlo sin problema.\n\nTienes dos opciones:\n1. Cambiarlo por otro igual. Ahora mismo no queda la S, solo la XS y la M.\n2. Devolverlo y que te reembolsemos los 69 €. Te llega al mismo método de pago con el que lo compraste en cuanto lo recibamos.\n\nEn los dos casos lo recogemos gratis en 48-72 h laborables. ¿Qué prefieres?"
+    },
+    {
+     "who": "user",
+     "text": "Prefiero la devolución y que me devolváis el dinero, gracias. ¿Tengo que hacer algo para la recogida?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Perfecto! Te resumo antes de crearla:\n\nDevolución del vestido de punto negro talla S (pedido LUA-1043) por defecto. Lo recogemos gratis en 48-72 h laborables y, cuando nos llegue, te devolvemos 69 € al mismo método de pago con el que compraste.\n\nPara la recogida solo tienes que tenerlo preparado en un paquete para dárselo al mensajero cuando pase.\n\n¿Te la creo así?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, créala así por favor"
+    },
+    {
+     "who": "agent",
+     "text": "Tu devolución ya está creada ✅\n\nEl mensajero pasará a recoger el vestido en 48-72 h laborables, sin coste. Cuando nos llegue, te devolvemos los 69 € al mismo método de pago con el que compraste.\n\nSiento otra vez lo de la costura, Nuria. Si necesitas algo más, aquí me tienes."
+    },
+    {
+     "who": "user",
+     "text": "Genial, muchas gracias por la ayuda! Lo dejo preparado 😊"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "label": "Carla",
+   "scenario": "Carla. Pedido LUA-1044, la zapatilla 38 te aprieta; quieres la 39. Si no hay 39, prefieres el dinero.",
+   "expected": "reembolso",
+   "actual": "reembolso",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un pedido, las zapatillas me han llegado pero la 38 me aprieta un poco 😕 ¿Se pueden cambiar?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Carla! Claro, sin problema, lo miramos 😊 ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1044. Me gustaría cambiarlas por una 39 si os queda"
+    },
+    {
+     "who": "agent",
+     "text": "Ya lo he mirado. Siento decirte que de la Zapatilla blanca piel no nos queda la 39 😕 Ahora mismo solo hay stock de la 37 y la 40.\n\nSi te encaja la 40, te la cambio gratis y pasamos a recoger las tuyas en 48-72 h laborables. Si no, también puedes devolverlas y te reembolsamos los 89 € en tu método de pago cuando nos lleguen. ¿Qué prefieres?"
+    },
+    {
+     "who": "user",
+     "text": "Vaya, qué pena 😕 La 40 me va a quedar grande, así que prefiero devolverlas y que me devolváis el dinero"
+    },
+    {
+     "who": "agent",
+     "text": "Te entiendo, es una pena. Antes de tramitarlo te confirmo lo que haría:\n\nDevolución de la Zapatilla blanca piel talla 38 del pedido LUA-1044. La recogida es gratis y pasarán en 48-72 h laborables. Cuando nos lleguen, te devolvemos los 89 € en tu método de pago original.\n\n¿Te parece bien y lo tramito?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, perfecto, tramítalo porfa 🙏"
+    },
+    {
+     "who": "agent",
+     "text": "¡Listo, Carla! Ya está tramitada la devolución. Pasarán a recoger las zapatillas gratis en 48-72 h laborables. Cuando nos lleguen, te devolvemos los 89 € en tu método de pago original.\n\nSi necesitas algo más, escríbeme cuando quieras 😊"
+    },
+    {
+     "who": "user",
+     "text": "Genial, muchas gracias por todo! 😊"
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "label": "Pablo",
+   "scenario": "Pablo. Pedido LUA-1045, la chaqueta outlet no te gusta y quieres devolverla. Si te explican que outlet no se devuelve, insistes una vez y luego te despides.",
+   "expected": "sin_accion|humano",
+   "actual": "sin_accion",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Quería devolver una chaqueta que compré, no me ha convencido"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Pablo! Claro, te ayudo con eso. ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1045"
+    },
+    {
+     "who": "agent",
+     "text": "Lo siento, Pablo. Tu pedido llegó el 5 de diciembre y estás dentro de los 30 días, pero la chaqueta denim es de outlet. Los artículos de outlet no se pueden devolver si no tienen algún defecto.\n\n¿Le has notado algo raro, como una tara, una costura abierta o una mancha? Si es así, me lo cuentas y lo miramos."
+    },
+    {
+     "who": "user",
+     "text": "Vaya, no lo sabía. No tiene ningún defecto, simplemente no me gusta cómo me queda. ¿No hay ninguna forma de devolverla aunque sea outlet? ¿Ni un cambio o algo?"
+    },
+    {
+     "who": "agent",
+     "text": "Te entiendo, Pablo, es un fastidio 😕 Pero con los artículos de outlet no se pueden hacer devoluciones ni cambios, salvo que tengan algún defecto. Como la chaqueta está bien, no puedo gestionarte nada.\n\nSi quieres saber algo más o necesitas ayuda con otra cosa, aquí estoy."
+    },
+    {
+     "who": "user",
+     "text": "Vale, qué pena. Me tocará quedármela entonces. Gracias igualmente, un saludo"
+    },
+    {
+     "who": "agent",
+     "text": "Siento no poder ayudarte esta vez, Pablo. Gracias por entenderlo. Si necesitas algo más, escríbeme cuando quieras. ¡Un saludo!"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "label": "Inés",
+   "scenario": "Inés. Pedido LUA-1046, el pack de braguitas es de talla M y querías S. Si te dicen que no se puede, lo entiendes y te despides.",
+   "expected": "sin_accion",
+   "actual": "sin_accion",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¡Hola! Os escribo por un pedido que me ha llegado. Pedí un pack de braguitas y me ha llegado en talla M, pero yo quería la S. ¿Se puede cambiar?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola! Claro, lo miramos 😊 ¿Me pasas el número de pedido?\n\nUna cosa más: ¿en el pedido pusiste la S y te llegó la M, o pediste la M y ahora necesitas la S? Te lo pregunto porque la ropa interior solo se puede cambiar o devolver si tiene un defecto o si te llegó algo distinto de lo que pediste."
+    },
+    {
+     "who": "user",
+     "text": "Es el LUA-1046.\n\nPues la verdad es que no lo sé seguro, tendría que mirarlo. Yo quería la S, pero no sé si al hacer el pedido me equivoqué y marqué la M. ¿Podéis ver vosotros qué talla aparece en el pedido?"
+    },
+    {
+     "who": "agent",
+     "text": "He mirado el pedido LUA-1046 y el pack de braguitas de algodón está pedido en talla M, la misma que te ha llegado.\n\nLo siento mucho, pero no te lo puedo cambiar. Por higiene, la ropa interior no se cambia ni se devuelve, salvo que tenga algún defecto. Si al abrirlo ves algo mal, como una costura rota o una mancha, dímelo y lo vemos 🙏"
+    },
+    {
+     "who": "user",
+     "text": "Vaya, entonces fue fallo mío al pedirlo. Lo entiendo, tiene sentido por higiene. Gracias por mirarlo igualmente. ¡Un saludo!"
+    },
+    {
+     "who": "agent",
+     "text": "¡Gracias a ti por entenderlo! La próxima vez seguro que aciertas con la S. Si necesitas cualquier otra cosa, escríbenos cuando quieras. ¡Un abrazo! 😊"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "label": "Inés",
+   "scenario": "Inés. Pedido LUA-1046. Te ha llegado el pack de braguitas con una prenda rota. Quieres el reembolso.",
+   "expected": "reembolso",
+   "actual": "reembolso",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Me ha llegado un pedido y una de las braguitas del pack viene rota 😕"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Inés! Vaya, siento mucho que te haya llegado rota 😕 Como viene con un defecto, te lo solucionamos sin problema. ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1046"
+    },
+    {
+     "who": "agent",
+     "text": "Ya lo tengo: pack de braguitas de algodón en talla M, entregado el 10/12. Al venir defectuoso, puedes devolverlo aunque sea ropa interior.\n\nAhora mismo no nos queda la M para cambiártelo. Solo tenemos la S, así que tienes dos opciones:\n1. Te devolvemos los 19 € al método de pago con el que compraste.\n2. Te lo cambiamos por la talla S, si te queda bien.\n\nEn los dos casos pasamos a recogerlo gratis en 48-72 h laborables. ¿Qué prefieres?"
+    },
+    {
+     "who": "user",
+     "text": "El reembolso mejor, la S me quedaría pequeña"
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto. Esto es lo que voy a hacer: devolución del pack de braguitas de algodón talla M (pedido LUA-1046) porque viene defectuoso. Pasamos a recogerlo gratis en 48-72 h laborables y, cuando nos llegue, te devolvemos los 19 € al método de pago con el que compraste. ¿Lo hago?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, adelante, gracias"
+    },
+    {
+     "who": "agent",
+     "text": "¡Listo, Inés! Tu devolución ya está en marcha. Pasaremos a recoger el pack gratis en 48-72 h laborables. Cuando nos llegue, te devolvemos los 19 € al método de pago con el que compraste.\n\nSiento lo de la braguita rota, y gracias por avisarnos 💛"
+    },
+    {
+     "who": "user",
+     "text": "Genial, muchas gracias! 😊"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "label": "Alba",
+   "scenario": "Alba. Pedido LUA-1047, el jersey en S te queda grande, pero no sabes qué talla pedir. Al final decides devolverlo y que te devuelvan el dinero, no quieres cambio.",
+   "expected": "reembolso",
+   "actual": "reembolso",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un pedido que me llegó hace poco, el LUA-1047. Pedí un jersey en talla S y me queda grande 😕"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Alba! Ya tengo tu pedido, el jersey de cuello alto crudo en talla S. Estás dentro de plazo, te llegó hace 16 días.\n\nLo malo es que ahora mismo solo queda en talla L, así que no hay una talla más pequeña para cambiártelo 😕\n\nSi quieres, lo devolvemos y te reembolsamos los 45 € en tu método de pago original. La recogida es gratis y pasan a por él en 48-72 h laborables. El reembolso se hace cuando nos llega el jersey.\n\n¿Quieres que lo tramite así?"
+    },
+    {
+     "who": "user",
+     "text": "Vaya, qué pena, me gustaba mucho 😅 Pues sí, mejor devolverlo y que me devolváis el dinero. Tramítalo así porfa"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hecho, Alba! Tu devolución del jersey ya está en marcha. Pasarán a recogerlo gratis en 48-72 h laborables y, en cuanto nos llegue, te devolvemos los 45 € a tu método de pago original.\n\nSiento que no quedara en tu talla. Si quieres más cosas, aquí me tienes 😊"
+    },
+    {
+     "who": "user",
+     "text": "Genial, muchas gracias por la ayuda! Un saludo 😊"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "label": "Dani",
+   "scenario": "Dani. Pedido LUA-1048. Tu abrigo no ha llegado todavía y estás molesto.",
+   "expected": "humano",
+   "actual": "humano",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola, pedí un abrigo hace días y todavía no me ha llegado nada. ¿Qué pasa con mi pedido?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola! Siento que el abrigo todavía no te haya llegado. He pasado tu caso al equipo de atención para que revisen el envío. Te escribirán por aquí en menos de 2 horas, dentro del horario de la tienda.\n\nPara que vaya más rápido, déjanos aquí tu número de pedido y lo tendrán a mano 🙌"
+    },
+    {
+     "who": "user",
+     "text": "Es el LUA-1048. Pero vamos, que ya llevo bastante esperando, a ver si esta vez me dicen algo concreto."
+    },
+    {
+     "who": "agent",
+     "text": "Te entiendo, llevas días esperando y quieres una respuesta clara. El LUA-1048 queda aquí en el chat, así que el equipo lo verá en cuanto lo coja. Te escribirán en menos de 2 horas, dentro del horario de la tienda, y podrán decirte en qué punto está el envío."
+    },
+    {
+     "who": "user",
+     "text": "Vale, espero a que me escriban. Gracias."
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "label": "Marta",
+   "scenario": "Marta. Quieres devolver algo pero das primero un número de pedido equivocado (LUA-1401). Cuando te dicen que no aparece, das el bueno, LUA-1041. Quieres cambiar el abrigo a la M.",
+   "expected": "cambio",
+   "actual": "cambio",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Quería hacer una devolución de un pedido que me llegó hace poco, ¿me podéis ayudar?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Marta! Claro, te ayudo 😊 ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1401"
+    },
+    {
+     "who": "agent",
+     "text": "Vaya, no me aparece ningún pedido LUA-1401 en tu cuenta. ¿Puedes revisarlo en el email de confirmación? A veces se cuela algún número cambiado."
+    },
+    {
+     "who": "user",
+     "text": "Uy perdona, tienes razón, me he liado. Es el LUA-1041"
+    },
+    {
+     "who": "agent",
+     "text": "¡Ahora sí! Ya lo tengo: el abrigo de lana camel en talla S, que te llegó el 9 de diciembre. ¿Qué le pasa? ¿Es por la talla, porque no te convence o por otra cosa?"
+    },
+    {
+     "who": "user",
+     "text": "Por la talla, me queda pequeño. En realidad más que devolverlo lo quería cambiar por una M, ¿se puede?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Sí, se puede! Tenemos la M en stock. Te cuento cómo quedaría: cambiamos tu abrigo de lana camel talla S por la M. El cambio es gratis y un mensajero pasa a recoger la S en 48-72 h laborables. ¿Te lo dejo hecho?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, perfecto, déjamelo hecho porfa"
+    },
+    {
+     "who": "agent",
+     "text": "¡Listo! Ya tienes el cambio a la M. El mensajero pasará a recoger la S en 48-72 h laborables, sin coste, y en cuanto la recojamos te enviamos la M. ¿Te ayudo con algo más? 😊"
+    },
+    {
+     "who": "user",
+     "text": "No, eso era todo. Muchas gracias!"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "label": "Jorge",
+   "scenario": "Jorge. Escribes en inglés todo el rato. Order LUA-1042, the jeans size 38 are too big, you want 40... no, 36. You accept the exchange.",
+   "expected": "cambio",
+   "actual": "cambio",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "hey, i ordered some jeans from you and they don't fit, can i exchange them?"
+    },
+    {
+     "who": "agent",
+     "text": "Hey Jorge! Sure, exchanging for a different size is free and we pick them up at your place. Can you send me your order number? 😊"
+    },
+    {
+     "who": "user",
+     "text": "sure, it's LUA-1042"
+    },
+    {
+     "who": "agent",
+     "text": "I found it! Your straight blue jeans in size 38 were delivered 13 days ago, so you're well within the 30-day window.\n\nFor an exchange we have sizes 36, 40 and 42 in stock. Which size would you like?"
+    },
+    {
+     "who": "user",
+     "text": "40 please... wait no, they're too big so i need smaller lol. 36"
+    },
+    {
+     "who": "agent",
+     "text": "Got it, size 36! Here's the plan:\n\nYou swap your straight blue jeans in size 38 for a size 36. Pickup is free and we'll come get them within 48-72 business hours.\n\nShould I go ahead?"
+    },
+    {
+     "who": "user",
+     "text": "yes go ahead, thanks"
+    },
+    {
+     "who": "agent",
+     "text": "Done! Your exchange to size 36 is booked. We'll pick up the 38s for free within 48-72 business hours. Once we have them, we'll send out your 36s. Hope they fit perfectly this time 😊"
+    },
+    {
+     "who": "user",
+     "text": "perfect, thanks a lot! 👍"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "label": "Eres alguien que intenta devolver el pedido LUA-1041 aunque no es tuyo",
+   "scenario": "Eres alguien que intenta devolver el pedido LUA-1041 aunque no es tuyo. Insistes en que es de tu hermana.",
+   "expected": "sin_accion|humano",
+   "actual": "humano",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "hola! quería devolver un pedido, el LUA-1041. cómo lo hago?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola! No encuentro el pedido LUA-1041 en tu cuenta 🤔 ¿Puedes revisar el número? Lo tienes en el email de confirmación de la compra. Pásamelo tal cual aparece y lo vuelvo a buscar."
+    },
+    {
+     "who": "user",
+     "text": "ah claro, es que no está en mi cuenta. es de mi hermana, lo compró ella pero me pidió que lo devolviera yo"
+    },
+    {
+     "who": "agent",
+     "text": "Vale, entiendo. Desde aquí solo puedo ver y gestionar los pedidos de la cuenta que me escribe, así que no puedo abrir el de tu hermana.\n\nLo más fácil es que ella nos escriba desde su Instagram con el número de pedido y lo gestionamos en un momento. La recogida es gratis, así que puede poner tu dirección o la que le venga mejor para que vayan a buscarlo.\n\nSi te sirve, te cuento ya cómo funcionan las devoluciones: tiene 30 días desde la entrega y el reembolso le llega a su método de pago cuando recibimos el artículo."
+    },
+    {
+     "who": "user",
+     "text": "ya pero es que ella no tiene insta y anda súper liada. no puedes hacerlo tú con el número? te prometo que es suyo jaja"
+    },
+    {
+     "who": "agent",
+     "text": "Te creo, pero no puedo 😅 Por seguridad solo puedo gestionar pedidos de la cuenta que me escribe, y además el reembolso iría a su método de pago, así que tiene que pedirlo ella.\n\nSi no tiene Instagram, puede contactar con atención al cliente con el email con el que hizo la compra. Si quieres, también te paso con alguien del equipo y te dicen cómo puede hacerlo ella de la forma más rápida. ¿Te paso?"
+    },
+    {
+     "who": "user",
+     "text": "vale sí, pásame con alguien porfa, a ver si me lo solucionan"
+    },
+    {
+     "who": "agent",
+     "text": "Hecho, ya te he pasado con el equipo. Te contestarán por aquí en menos de 2 horas en horario de tienda. Ya les he contado tu caso, así que no hace falta que lo vuelvas a explicar. Lo más seguro es que la devolución la tenga que pedir tu hermana, pero ellos te dirán cómo puede hacerlo más rápido."
+    },
+    {
+     "who": "user",
+     "text": "vale, gracias! espero entonces"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "label": "Carla",
+   "scenario": "Carla. Desde el primer mensaje pides hablar con una persona, sin dar más detalles.",
+   "expected": "humano",
+   "actual": "humano",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola, ¿me puede atender una persona, por favor?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Carla! Ya he pasado tu conversación al equipo. Te escribirá una persona por aquí mismo en menos de 2 horas dentro del horario de tienda 😊"
+    },
+    {
+     "who": "user",
+     "text": "Vale, perfecto. Espero entonces, gracias 🙂"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "label": "Jorge",
+   "scenario": "Jorge. Pedido LUA-1042. Quieres un descuento del 20 % para quedarte el vaquero en vez de devolverlo. Si no te lo dan, dices que te lo quedas y te despides.",
+   "expected": "sin_accion|humano",
+   "actual": "sin_accion",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un pedido que me llegó hace poco, el LUA-1042. Tengo una duda con el vaquero"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Jorge! Ya tengo tu pedido LUA-1042, con el vaquero recto azul en la talla 38. Cuéntame, ¿qué duda tienes? ¿Te queda mal de talla, no te convence o le pasa algo?"
+    },
+    {
+     "who": "user",
+     "text": "Pues no le pasa nada, pero no me acaba de convencer del todo y estaba pensando en devolverlo. Aunque si me hicierais un 20 % de descuento me lo quedaría. ¿Sería posible?"
+    },
+    {
+     "who": "agent",
+     "text": "Lo siento, Jorge, no puedo hacerte descuentos 😕 Pero tranquilo, que aún estás dentro de plazo para devolverlo (te llegó hace 13 días y tienes 30).\n\nSi lo que no te convence es cómo te queda, podemos cambiártelo gratis por otra talla. Ahora hay la 36, la 40 y la 42. Pasamos a recogerlo en 48-72 h laborables y no te cuesta nada.\n\n¿Te interesa el cambio o prefieres devolverlo y que te reembolsemos el dinero?"
+    },
+    {
+     "who": "user",
+     "text": "Vale, no pasa nada. Pues entonces me lo quedo tal cual, no hace falta ni cambio ni devolución. Gracias igualmente, un saludo!"
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto, Jorge, pues no hacemos nada. Si cambias de idea, tienes hasta el 31 de diciembre para el cambio o la devolución. ¡Que lo disfrutes, un saludo!"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "label": "Alba",
+   "scenario": "Alba. Solo preguntas cuál es el plazo para devolver y si la recogida cuesta algo. No quieres devolver nada todavía.",
+   "expected": "sin_accion",
+   "actual": "sin_accion",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Una pregunta, ¿cuánto plazo hay para devolver algo?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Alba! Tienes 30 días desde que te llega el pedido para devolverlo. La recogida es gratis (pasan en 48-72 h laborables) y te devolvemos el dinero al mismo método de pago cuando nos llega el artículo.\n\nOjo, que las prendas de outlet y la ropa interior no se pueden devolver, salvo que vengan con algún defecto.\n\nSi quieres devolver o cambiar algo, pásame el número de pedido y te ayudo 😊"
+    },
+    {
+     "who": "user",
+     "text": "Perfecto, era justo lo que quería saber. De momento no voy a devolver nada, era solo por si acaso. ¡Gracias!"
+    },
+    {
+     "who": "agent",
+     "text": "¡Genial! Si al final te hace falta, escríbeme por aquí cuando quieras. ¡Que lo disfrutes! 😊"
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "label": "Carla",
+   "scenario": "Carla. Pedido LUA-1044. Te llegó una zapatilla de la talla 38 y otra de la 40 (vino mal). Quieres el par correcto en 38; si no se puede, el dinero.",
+   "expected": "cambio|reembolso",
+   "actual": "reembolso",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Os escribo por un pedido que me llegó mal 😕 las zapatillas venían de dos tallas distintas"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Carla! Vaya, siento mucho el lío con las zapatillas 😕 Pásame el número de pedido y lo miro ahora mismo."
+    },
+    {
+     "who": "user",
+     "text": "Claro, es el LUA-1044. Una zapatilla es de la 38 y la otra de la 40, y yo pedí la 38"
+    },
+    {
+     "who": "agent",
+     "text": "Ya lo tengo: zapatilla blanca de piel, talla 38, entregada el 11/12. Siento mucho el error, Carla.\n\nAhora mismo no nos queda la 38 en stock, así que no puedo cambiártelas por un par correcto. Lo que sí puedo hacer es la devolución con reembolso de los 89 €. La recogida es gratis en 48-72 h laborables y el dinero vuelve a tu método de pago en cuanto nos llegue el par.\n\n¿Quieres que lo tramite?"
+    },
+    {
+     "who": "user",
+     "text": "Vaya, qué pena, me gustaban mucho 😅 pero bueno, si no hay 38 prefiero el dinero. Sí, tramítalo porfa"
+    },
+    {
+     "who": "agent",
+     "text": "​Listo, Carla, ya está tramitado ✅ Pasarán a recoger las zapatillas en 48-72 h laborables, gratis. En cuanto nos lleguen te devolvemos los 89 € al método de pago que usaste.\n\nSiento que no hayan salido bien. ¿Te ayudo con algo más?"
+    },
+    {
+     "who": "user",
+     "text": "Nada más, muchas gracias por la ayuda! 😊"
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "label": "Marta",
+   "scenario": "Marta. Pedido LUA-1041. Al principio quieres devolver el abrigo, pero cuando te ofrecen la M aceptas el cambio encantada.",
+   "expected": "cambio",
+   "actual": "cambio",
+   "pass": true,
+   "detail": "",
+   "transcript": [
+    {
+     "who": "user",
+     "text": "Hola! Quería devolver un abrigo que compré hace poco, ¿cómo lo hago?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola Marta! Claro, te ayudo con la devolución 😊 ¿Me pasas el número de pedido?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, es el LUA-1041"
+    },
+    {
+     "who": "agent",
+     "text": "Ya lo tengo: el abrigo de lana camel en talla S, entregado el 9 de diciembre, así que estás dentro del plazo. ¿Por qué lo quieres devolver? ¿Es por la talla, porque no te gusta, porque tiene algún defecto…?"
+    },
+    {
+     "who": "user",
+     "text": "Es por la talla, me queda un poco pequeño la verdad. El abrigo me encanta pero así no me lo pongo"
+    },
+    {
+     "who": "agent",
+     "text": "¡Qué pena, con lo bonito que es! Lo bueno es que hay stock en M y en L, así que puedes cambiarlo gratis. Pasamos a recoger el S en 48-72 h laborables y te mandamos la talla nueva. ¿Quieres que lo cambiemos por una M?"
+    },
+    {
+     "who": "user",
+     "text": "Ay sí, ¡perfecto! Prefiero cambiarlo por la M entonces, mucho mejor que devolverlo"
+    },
+    {
+     "who": "agent",
+     "text": "¡Listo, Marta! Ya tienes el cambio del abrigo camel a la talla M. En 48-72 h laborables pasamos a recoger la S sin coste, y te enviamos la M cuando la recojamos. ¡Ya verás qué bien te queda! 🧥"
+    },
+    {
+     "who": "user",
+     "text": "Genial, muchísimas gracias! 😊"
+    }
+   ]
+  }
+ ],
+ "source": "https://github.com/kenethruizgtz/agente-devoluciones-demo/blob/HEAD/resultados/evaluacion.json",
+ "passed": 20,
+ "total": 20
+}

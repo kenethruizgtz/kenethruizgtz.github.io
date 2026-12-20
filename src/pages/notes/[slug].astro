@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={`${entry.data.title} — Keneth Ruiz`} description={entry.data.description}>
+  <article class="wrap page">
+    <a href="/notes/" class="eyebrow back">← Notes</a>
+    <h1 class="serif">{entry.data.title}</h1>
+    <p class="meta"><time datetime={entry.data.date.toISOString()}>{fmt(entry.data.date)}</time> · Keneth Ruiz</p>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>
+  .page { padding: 72px 24px 120px; max-width: 800px; }
+  .back { text-decoration: none; }
+  h1 { font-size: clamp(40px, 5.5vw, 64px); margin: 28px 0 14px; line-height: 1.02; }
+  .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0 0 40px; }
+  .prose { font-size: 18px; }
+  .prose :global(a) { text-decoration-color: var(--pass); }
+</style>

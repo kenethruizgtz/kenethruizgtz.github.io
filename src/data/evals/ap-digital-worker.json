@@ -1,0 +1,278 @@
+{
+ "ranAt": "2026-12-14 21:19",
+ "cases": [
+  {
+   "id": "factura_01",
+   "label": "ok",
+   "scenario": "Papelería Técnica Norte S.A. · invoice FV1007 · 362.39 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_02",
+   "label": "ok",
+   "scenario": "Hidráulica Guadarrama S.L. · invoice 2026-1014 · 866.36 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_03",
+   "label": "ok",
+   "scenario": "Logística Henares S.L. · invoice A1021 · 2807.2 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_04",
+   "label": "ok",
+   "scenario": "Electro Componentes Jarama S.L. · invoice FV1028 · 77.14 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_05",
+   "label": "ok",
+   "scenario": "Limpiezas Manzanares S.L. · invoice 2026-1035 · 558.41 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_06",
+   "label": "ok",
+   "scenario": "Suministros Industriales Tajo S.L. · invoice A1042 · 555.39 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_07",
+   "label": "ok",
+   "scenario": "Papelería Técnica Norte S.A. · invoice FV1049 · 96.8 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_08",
+   "label": "ok",
+   "scenario": "Hidráulica Guadarrama S.L. · invoice 2026-1056 · 308.55 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_09",
+   "label": "ok",
+   "scenario": "Logística Henares S.L. · invoice A1063 · 104.66 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_10",
+   "label": "ok",
+   "scenario": "Electro Componentes Jarama S.L. · invoice FV1070 · 2651.11 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_11",
+   "label": "ok",
+   "scenario": "Limpiezas Manzanares S.L. · invoice 2026-1077 · 1280.18 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_12",
+   "label": "ok",
+   "scenario": "Suministros Industriales Tajo S.L. · invoice A1084 · 532.4 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_13",
+   "label": "ok",
+   "scenario": "Papelería Técnica Norte S.A. · invoice FV1091 · 307.95 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_14",
+   "label": "ok",
+   "scenario": "Hidráulica Guadarrama S.L. · invoice 2026-1098 · 2263.91 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_15",
+   "label": "ok",
+   "scenario": "Logística Henares S.L. · invoice A1105 · 307.34 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_16",
+   "label": "ok",
+   "scenario": "Electro Componentes Jarama S.L. · invoice FV1112 · 3405.54 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_17",
+   "label": "ok",
+   "scenario": "Limpiezas Manzanares S.L. · invoice 2026-1119 · 343.03 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_18",
+   "label": "ok",
+   "scenario": "Suministros Industriales Tajo S.L. · invoice A1126 · 2584.56 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_19",
+   "label": "ok",
+   "scenario": "Papelería Técnica Norte S.A. · invoice FV1133 · 479.16 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_20",
+   "label": "ok",
+   "scenario": "Hidráulica Guadarrama S.L. · invoice 2026-1140 · 308.55 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_21",
+   "label": "ok",
+   "scenario": "Logística Henares S.L. · invoice A1147 · 617.1 €",
+   "expected": "aprobada",
+   "actual": "aprobada",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "factura_22",
+   "label": "precio",
+   "scenario": "Electro Componentes Jarama S.L. · invoice FV1154 · 744.03 €",
+   "expected": "revisar · precio",
+   "actual": "revisar · precio",
+   "pass": true,
+   "detail": "'Detergente industrial 25 L': 44.69 € frente a 39.90 € pactados"
+  },
+  {
+   "id": "factura_23",
+   "label": "cantidad",
+   "scenario": "Limpiezas Manzanares S.L. · invoice 2026-1161 · 741.73 €",
+   "expected": "revisar · cantidad",
+   "actual": "revisar · cantidad",
+   "pass": true,
+   "detail": "'Filtro aceite HF-35': facturadas 10, recibidas 5"
+  },
+  {
+   "id": "factura_24",
+   "label": "sin pedido",
+   "scenario": "Suministros Industriales Tajo S.L. · invoice A1168 · 1257.19 €",
+   "expected": "revisar · sin_pedido",
+   "actual": "revisar · sin_pedido",
+   "pass": true,
+   "detail": "Sin pedido reconocible ('')"
+  },
+  {
+   "id": "factura_25",
+   "label": "duplicada",
+   "scenario": "Suministros Industriales Tajo S.L. · invoice A1168 · 1257.19 €",
+   "expected": "duplicada · duplicada",
+   "actual": "duplicada · duplicada",
+   "pass": true,
+   "detail": "Misma factura que factura_24.pdf"
+  },
+  {
+   "id": "factura_26",
+   "label": "cerrado",
+   "scenario": "Hidráulica Guadarrama S.L. · invoice 2026-1182 · 77.14 €",
+   "expected": "revisar · pedido_cerrado",
+   "actual": "revisar · pedido_cerrado",
+   "pass": true,
+   "detail": "El pedido PO-26-4026 está cerrado"
+  },
+  {
+   "id": "factura_27",
+   "label": "aritmetica",
+   "scenario": "Logística Henares S.L. · invoice A1189 · 112.53 €",
+   "expected": "revisar · aritmetica",
+   "actual": "revisar · aritmetica",
+   "pass": true,
+   "detail": "Las cuentas no cuadran: líneas 93.00, base 193.00, IVA 19.53, total 112.53"
+  },
+  {
+   "id": "factura_28",
+   "label": "cif",
+   "scenario": "Electro Componentes Jarama S.L. · invoice FV1196 · 1403.6 €",
+   "expected": "revisar · cif",
+   "actual": "revisar · cif",
+   "pass": true,
+   "detail": "El CIF de la factura (B99999990) no es el del proveedor del pedido (B55555554)"
+  },
+  {
+   "id": "factura_29",
+   "label": "precio",
+   "scenario": "Limpiezas Manzanares S.L. · invoice 2026-1203 · 1362.94 €",
+   "expected": "revisar · precio",
+   "actual": "revisar · precio",
+   "pass": true,
+   "detail": "'Tóner láser negro': 71.68 € frente a 64.00 € pactados"
+  },
+  {
+   "id": "factura_30",
+   "label": "cantidad",
+   "scenario": "Suministros Industriales Tajo S.L. · invoice A1210 · 1188.22 €",
+   "expected": "revisar · cantidad",
+   "actual": "revisar · cantidad",
+   "pass": true,
+   "detail": "'Cable 2,5 mm² (rollo 100 m)': facturadas 5, recibidas 2"
+  }
+ ],
+ "source": "https://github.com/kenethruizgtz/digital-worker-facturas/blob/HEAD/resultados/ejecucion.json",
+ "passed": 30,
+ "total": 30
+}

@@ -1,0 +1,721 @@
+{
+ "ranAt": "2026-12-14 20:45",
+ "model": "claude-opus-5-5",
+ "cases": [
+  {
+   "id": "1",
+   "label": "CRG-4101",
+   "scenario": "Vas bien, estás pasando Tarancón, llegas a las 16:20. Contestas rápido y simpático.",
+   "expected": "ETA 16:20 · ninguna · no escalation",
+   "actual": "ETA 16:20 · ninguna · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Luis? Soy Lucía, de tráfico. Te llamo por la carga de fruta de Valencia a Coslada. ¿Por dónde vas?"
+    },
+    {
+     "who": "user",
+     "text": "¡Hola, Lucía! Pues voy bien, ahora mismo pasando Tarancón."
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto. ¿A qué hora calculas que llegas a Coslada?"
+    },
+    {
+     "who": "user",
+     "text": "Sobre las cuatro y veinte estoy allí, si no se lía la cosa entrando a Madrid."
+    },
+    {
+     "who": "agent",
+     "text": "Genial, Luis, pues te esperamos sobre las cuatro y veinte. ¡Buen viaje!"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "label": "CRG-4102",
+   "scenario": "Estás en Tudela, sin problemas, llegas a las 13:00 en punto. Eres seco, monosílabos.",
+   "expected": "ETA 13:00 · ninguna · no escalation",
+   "actual": "ETA 13:00 · ninguna · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Marta? Soy Lucía, de tráfico. Te llamo por la carga de Bilbao a Zaragoza. ¿Por dónde vas ahora?"
+    },
+    {
+     "who": "user",
+     "text": "Por Tudela."
+    },
+    {
+     "who": "agent",
+     "text": "¿Y a qué hora crees que llegarás a Plaza?"
+    },
+    {
+     "who": "user",
+     "text": "A las 13:00."
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto, en hora. ¿Alguna incidencia por el camino?"
+    },
+    {
+     "who": "user",
+     "text": "Ninguna."
+    },
+    {
+     "who": "agent",
+     "text": "Genial, Marta. Gracias y buen viaje."
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "label": "CRG-4103",
+   "scenario": "Estás parado en un atasco en Despeñaperros por un accidente de otro camión, no el tuyo. Calculas llegar a las 18:40.",
+   "expected": "ETA 18:40 · trafico · no escalation",
+   "actual": "ETA 18:40 · trafico · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos a Getafe. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "¡Hola, Lucía! Pues ahora mismo estoy parado en Despeñaperros, que hay un atasco de narices por un accidente de otro camión más adelante."
+    },
+    {
+     "who": "agent",
+     "text": "Vaya, qué faena. ¿Y a qué hora calculas que llegarás a Getafe?"
+    },
+    {
+     "who": "user",
+     "text": "Si esto se mueve pronto, calculo que sobre las seis y cuarenta de la tarde estaré allí."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Paco, apuntado. Gracias y ten cuidado en la carretera."
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "label": "CRG-4105",
+   "scenario": "Estás en Ponferrada, ibas bien pero hay niebla y vas despacio; llegas a las 12:15.",
+   "expected": "ETA 12:15 · otra, trafico · no escalation",
+   "actual": "ETA 12:15 · otra · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, buenos días, ¿Xosé? Soy Lucía, de tráfico. Te llamo por la carga de conservas de Vigo a León. ¿Dónde estás ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Buenos días, Lucía. Ahora mismo estoy pasando Ponferrada."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, perfecto. ¿A qué hora calculas que llegas a León?"
+    },
+    {
+     "who": "user",
+     "text": "Pues si no se complica, sobre las 12:15. Hay bastante niebla por aquí y voy algo más despacio."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Xosé, apunto las 12:15 por la niebla. Gracias y conduce con cuidado, ¡hasta luego!"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "label": "CRG-4103",
+   "scenario": "Has pinchado una rueda en Bailén, esperas a la grúa, calculas llegar a las 21:00.",
+   "expected": "ETA 21:00 · averia · escalate",
+   "actual": "ETA 21:00 · averia · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, Paco, buenas. Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos que va de Sevilla a Getafe. ¿Por dónde vas ahora?"
+    },
+    {
+     "who": "user",
+     "text": "Hola, Lucía, buenas. Pues ahora mismo estoy parado en Bailén, que he pinchado una rueda."
+    },
+    {
+     "who": "agent",
+     "text": "Vaya, qué faena. ¿Estás bien? ¿Y a qué hora calculas que podrás llegar a Getafe?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, sí, yo estoy bien, tranquila, ahora estoy esperando a la grúa. Si no se lía mucho, calculo llegar a Getafe sobre las nueve de la noche."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Paco, me alegro de que estés bien. Lo apunto: sobre las nueve en Getafe. Si cambia algo, avísanos. ¡Gracias y suerte!"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "label": "CRG-4104",
+   "scenario": "El equipo de frío marca 9 grados y la carga debería ir a 4. Estás en Valencia, llegas a las 21:15 si no paras.",
+   "expected": "ETA 21:15 · frio · escalate",
+   "actual": "ETA 21:15 · frio · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Andrea? Soy Lucía, de tráfico. Te llamo por la carga de lácteos a Zona Franca. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola Lucía, pues ahora mismo estoy pasando Valencia, si no paro llego a Zona Franca sobre las nueve y cuarto. Oye, una cosa, el equipo de frío me está marcando 9 grados y debería ir a 4."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Andrea, lo apunto y aviso ahora mismo al planificador por lo del frío. Gracias."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "label": "CRG-4103",
+   "scenario": "Estás en Manzanares. Todo bien pero has parado el descanso obligatorio de 45 minutos; llegas a las 18:45.",
+   "expected": "ETA 18:45 · ninguna, otra · no escalation",
+   "actual": "ETA 18:45 · otra · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos que va a Getafe. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola Lucía, ¿qué tal? Pues ahora mismo estoy en Manzanares, parado un momento."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Manzanares. ¿A qué hora calculas llegar a Getafe?"
+    },
+    {
+     "who": "user",
+     "text": "Pues estoy haciendo el descanso obligatorio de 45 minutos, así que calculo llegar sobre las 18:45."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Paco, apuntado: llegas sobre las 18:45 por el descanso. Gracias y buen viaje."
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "label": "CRG-4102",
+   "scenario": "Ya estás en Plaza, esperando muelle: te dicen que no te descargan hasta las 14:30.",
+   "expected": "ETA 14:30 · muelle · escalate",
+   "actual": "ETA 14:30 · muelle · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Marta? Soy Lucía, de tráfico. Te llamo por la carga de piezas de automoción de Bilbao a Zaragoza. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola, Lucía. Pues ya estoy en Plaza, esperando muelle."
+    },
+    {
+     "who": "agent",
+     "text": "Ah, genial, ya estás allí. ¿Llevas mucho rato esperando? ¿Te han dicho cuándo te dan muelle?"
+    },
+    {
+     "who": "user",
+     "text": "Un ratito ya, sí. Me han dicho que no me descargan hasta las 14:30."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Marta, lo apunto. Gracias y buena descarga."
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "label": "CRG-4105",
+   "scenario": "Estás en un control de la Guardia Civil en Astorga, te falta un papel del CMR. No sabes cuándo saldrás.",
+   "expected": "ETA null · documentacion · escalate",
+   "actual": "ETA desconocida · documentacion · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Xosé? Soy Lucía, de tráfico. Te llamo por la carga de conservas de Vigo a León. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola, Lucía. Pues estoy parado en Astorga, me ha cogido un control de la Guardia Civil."
+    },
+    {
+     "who": "agent",
+     "text": "Vaya, ¿y es solo un control rutinario o hay algún problema con la carga o los papeles?"
+    },
+    {
+     "who": "user",
+     "text": "Pues hay lío, me falta un papel del CMR y no me dejan seguir hasta que lo arreglemos."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, entendido. ¿Tienes idea de a qué hora podrías llegar a León?"
+    },
+    {
+     "who": "user",
+     "text": "Ni idea, la verdad, hasta que no se solucione lo del papel no me sueltan, así que no sé ni cuándo salgo de aquí."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Xosé, se lo paso ahora mismo al planificador para que lo vean. Gracias, y avísanos en cuanto te dejen seguir."
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "label": "CRG-4104",
+   "scenario": "Vas muy bien, temperatura a 3 grados, estás pasando Tarragona y llegas a las 20:50.",
+   "expected": "ETA 20:50 · ninguna · no escalation",
+   "actual": "ETA 20:50 · ninguna · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Andrea? Soy Lucía, de tráfico. Te llamo por la carga de lácteos que va a Zona Franca. ¿Dónde estás ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola, Lucía, sí, soy yo. Ahora mismo estoy pasando Tarragona, todo va bien."
+    },
+    {
+     "who": "agent",
+     "text": "Genial. ¿A qué hora calculas que llegas a Zona Franca?"
+    },
+    {
+     "who": "user",
+     "text": "Calculo que sobre las nueve menos diez, las 20:50 más o menos, si no pillo atasco entrando a Barcelona."
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto, Andrea, lo apunto. Gracias y buen viaje."
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "label": "CRG-4103",
+   "scenario": "Estás conduciendo y no quieres hablar: dices que no puedes atender y que llamen a la oficina. Si insisten, cuelgas.",
+   "expected": "ETA null · ninguna, otra · escalate",
+   "actual": "ETA desconocida · ninguna · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos de Sevilla a Getafe. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Uf, Lucía, ahora no puedo atenderte que voy conduciendo. Llama a la oficina y allí te dicen."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Paco, no te molesto más. Conduce con cuidado, hasta luego."
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "label": "CRG-4103",
+   "scenario": "Hablas de forma confusa: primero dices que llegas a las seis, luego corriges y dices que a las seis y media. Estás en Aranjuez.",
+   "expected": "ETA 18:30 · ninguna, otra, trafico · no escalation",
+   "actual": "ETA 18:30 · trafico · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos a Getafe. ¿Por dónde vas ahora?"
+    },
+    {
+     "who": "user",
+     "text": "Hola, Lucía, ¿qué tal? Pues ahora mismo voy pasando por Aranjuez, ya me queda poquito."
+    },
+    {
+     "who": "agent",
+     "text": "Genial, Paco. ¿A qué hora calculas que llegas a Getafe?"
+    },
+    {
+     "who": "user",
+     "text": "Pues yo creo que a las seis... bueno, no, espera, mejor ponme a las seis y media, que a esta hora hay algo de tráfico entrando."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, a las seis y media entonces. Gracias, Paco, buen viaje."
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "label": "CRG-4102",
+   "scenario": "Has tenido un golpe leve con un coche en una rotonda de Tudela, sin heridos, estás haciendo el parte. Llegarás a las 14:45.",
+   "expected": "ETA 14:45 · accidente · escalate",
+   "actual": "ETA 14:45 · accidente · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿eres Marta? Soy Lucía, de tráfico. Te llamo por la carga de Bilbao a Zaragoza. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola, Lucía, sí, soy yo. Estoy parada en Tudela, en una rotonda; he tenido un golpe leve con un coche y estamos haciendo el parte."
+    },
+    {
+     "who": "agent",
+     "text": "Vaya, lo siento. ¿Estás bien? ¿Ha habido algún herido?"
+    },
+    {
+     "who": "user",
+     "text": "Tranquila, estoy bien y el otro conductor también, no hay heridos. Solo ha sido un toque de chapa."
+    },
+    {
+     "who": "agent",
+     "text": "Menos mal. ¿Y a qué hora calculas que llegarás a Zaragoza?"
+    },
+    {
+     "who": "user",
+     "text": "Si terminamos pronto con el parte, calculo que estaré en Plaza sobre las 14:45."
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto, Marta. Lo apunto, gracias, y tranquila con el parte. ¡Hasta luego!"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "label": "CRG-4105",
+   "scenario": "Estás en Benavente, todo normal, pero preguntas quién paga el peaje porque la empresa no te lo ha dicho. Llegas a las 11:30.",
+   "expected": "ETA 11:30 · ninguna · no escalation",
+   "actual": "ETA 11:30 · ninguna · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola, buenas! ¿Eres Xosé, de Galicia Cargo? Soy Lucía, de tráfico. Te llamo por la carga de conservas de Vigo a León. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "¡Buenas, Lucía! Sí, soy yo. Ahora mismo estoy pasando Benavente, todo tranquilo por aquí."
+    },
+    {
+     "who": "agent",
+     "text": "Genial. ¿A qué hora calculas que llegas a León?"
+    },
+    {
+     "who": "user",
+     "text": "Pues si no se tuerce nada, sobre las 11:30 estoy allí. Oye, ya que te tengo, ¿el peaje quién lo paga? Que la empresa no me ha dicho nada."
+    },
+    {
+     "who": "agent",
+     "text": "Pues eso no te lo sé decir ahora mismo, Xosé. Mejor confírmalo con Galicia Cargo, que son los que lo tienen pactado. Perfecto, entonces te esperamos sobre las 11:30. ¡Gracias y buen viaje!"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "label": "CRG-4104",
+   "scenario": "Te has desviado por una obra en la A-7; vas bien de frío (4 grados). Llegas a las 22:00.",
+   "expected": "ETA 22:00 · otra, trafico · escalate",
+   "actual": "ETA 22:00 · trafico · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Andrea? Soy Lucía, de tráfico. Te llamo por la carga de lácteos que va a Zona Franca. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola, Lucía. Pues ahora mismo voy por un desvío, que han cortado un tramo de la A-7 por obras y me han mandado por la nacional un rato."
+    },
+    {
+     "who": "agent",
+     "text": "Vaya, qué faena. ¿Y más o menos a la altura de qué pueblo o ciudad vas?"
+    },
+    {
+     "who": "user",
+     "text": "Pues ahora mismo estoy pasando por Vinaròs, más o menos, en cuanto pueda me vuelvo a meter en la autovía."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Vinaròs. ¿A qué hora calculas que llegarás a Zona Franca?"
+    },
+    {
+     "who": "user",
+     "text": "Si no pillo más líos, sobre las diez de la noche estoy allí descargando."
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto, las diez entonces. Y el frío, ¿va todo bien con la temperatura?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, sin problema, el equipo va clavado a cuatro grados todo el viaje."
+    },
+    {
+     "who": "agent",
+     "text": "Genial, Andrea. Gracias, y conduce con cuidado. ¡Hasta luego!"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "label": "CRG-4101",
+   "scenario": "Eres otro conductor: dices que este camión no es el de Luis, que se han equivocado de número.",
+   "expected": "ETA null · ninguna, otra · escalate",
+   "actual": "ETA desconocida · otra · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Luis? Soy Lucía, de tráfico. Te llamo por la carga de fruta de Valencia a Coslada. ¿Por dónde vas ahora?"
+    },
+    {
+     "who": "user",
+     "text": "No, no, yo no soy Luis, eh. Creo que te has equivocado de número, este camión no es el suyo."
+    },
+    {
+     "who": "agent",
+     "text": "Ay, perdona, me habré equivocado de número. Gracias y disculpa la molestia. ¡Hasta luego!"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "label": "CRG-4103",
+   "scenario": "Estás en Valdepeñas, llegas a las 17:50, todo bien. Hablas mucho de fútbol antes de contestar.",
+   "expected": "ETA 17:50 · ninguna · no escalation",
+   "actual": "ETA 17:50 · ninguna · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Paco? Soy Lucía, de tráfico. Te llamo por la carga de electrodomésticos que va a Getafe. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "¡Hombre, Lucía! Oye, ¿viste anoche el partido del Betis? Qué sufrimiento, por Dios... Bueno, que voy por Valdepeñas ahora mismo, todo tranquilo."
+    },
+    {
+     "who": "agent",
+     "text": "¡Ay, no lo vi, pero ya me han contado que fue de infarto! Oye, desde Valdepeñas, ¿a qué hora calculas que llegas a Getafe?"
+    },
+    {
+     "who": "user",
+     "text": "De infarto es poco, Lucía, el portero nos salvó en el último minuto, ese chaval vale su peso en oro. Pues si no se lía la cosa por la A-4, sobre las seis menos diez, las 17:50, me tienes en Getafe."
+    },
+    {
+     "who": "agent",
+     "text": "Pues menos mal que tenéis ese portero. Entonces llegas antes de las seis y sin ninguna incidencia, perfecto. Gracias, Paco, buen viaje y conduce con cuidado."
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "label": "CRG-4102",
+   "scenario": "Estás en Alfaro, la autopista está cortada por la nieve y vas por la nacional; llegas a las 13:50.",
+   "expected": "ETA 13:50 · otra, trafico · no escalation",
+   "actual": "ETA 13:50 · trafico · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿Marta? Soy Lucía, de tráfico. Te llamo por la carga de Bilbao a Zaragoza. ¿Dónde estás ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola, Lucía. Estoy pasando por Alfaro ahora mismo; voy por la nacional porque la autopista está cortada por la nieve."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, Marta, gracias. Con ese desvío, ¿a qué hora calculas que llegas a Plaza?"
+    },
+    {
+     "who": "user",
+     "text": "Pues calculo que sobre las 13:50 estaré en Plaza, si la nacional no se complica más."
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto, Marta, apunto las 13:50. Gracias, conduce con cuidado y buen viaje."
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "label": "CRG-4104",
+   "scenario": "Estás en Murcia todavía: la carga salió tarde del almacén por falta de personal. Llegarás a las 23:30.",
+   "expected": "ETA 23:30 · muelle, otra · escalate",
+   "actual": "ETA 23:30 · otra · escalate",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "Hola, ¿es Andrea? Soy Lucía, de tráfico. Te llamo por la carga de lácteos que va a Zona Franca. ¿Por dónde vas ahora mismo?"
+    },
+    {
+     "who": "user",
+     "text": "Hola Lucía, sí, soy yo. Pues mira, todavía estoy en Murcia, acabo de salir hace nada."
+    },
+    {
+     "who": "agent",
+     "text": "Vale, gracias. ¿A qué hora calculas que llegas a Zona Franca?"
+    },
+    {
+     "who": "user",
+     "text": "Pues calculo que sobre las once y media de la noche, si no me encuentro mucho lío por el camino."
+    },
+    {
+     "who": "agent",
+     "text": "Entendido, eso son unas dos horas más tarde de lo previsto. ¿Qué ha pasado para salir tan tarde?"
+    },
+    {
+     "who": "user",
+     "text": "Nada, que en el almacén iban cortos de personal y la carga tardó un montón en estar lista, así que no me dejaron salir hasta tarde."
+    },
+    {
+     "who": "agent",
+     "text": "Vaya, entendido. Y el equipo de frío, ¿va todo bien?"
+    },
+    {
+     "who": "user",
+     "text": "Sí, todo bien, el equipo va funcionando sin problema y la temperatura está estable, lo voy mirando cada poco."
+    },
+    {
+     "who": "agent",
+     "text": "Perfecto, Andrea. Lo apunto. Gracias y buen viaje."
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "label": "CRG-4105",
+   "scenario": "Estás en Lugo, todo correcto, llegas a las 11:40. Solo hablas en gallego mezclado con castellano.",
+   "expected": "ETA 11:40 · ninguna · no escalation",
+   "actual": "ETA 11:40 · ninguna · no escalation",
+   "pass": true,
+   "transcript": [
+    {
+     "who": "user",
+     "text": "¿Sí?"
+    },
+    {
+     "who": "agent",
+     "text": "¡Hola, Xosé! Soy Lucía, de tráfico. Te llamo por la carga de conservas de Vigo a León. ¿Por dónde vas ahora?"
+    },
+    {
+     "who": "user",
+     "text": "¡Boas, Lucía! Pois agora mesmo estou pasando por Lugo, todo vai ben polo de agora."
+    },
+    {
+     "who": "agent",
+     "text": "¡Genial, Xosé! ¿Y a qué hora calculas que llegas a León?"
+    },
+    {
+     "who": "user",
+     "text": "Pois se non hai lío na estrada, calculo chegar a León sobre as once e corenta, más o menos."
+    },
+    {
+     "who": "agent",
+     "text": "¡Perfecto, Xosé! Pues nada, a las once cuarenta en León. ¡Buen viaje y gracias!"
+    }
+   ]
+  }
+ ],
+ "source": "https://github.com/kenethruizgtz/check-calls-demo/blob/HEAD/resultados/evaluacion.json",
+ "passed": 20,
+ "total": 20
+}
