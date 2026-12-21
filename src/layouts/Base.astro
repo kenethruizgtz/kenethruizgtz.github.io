@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import CommandMenu from '../components/CommandMenu.astro';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -12,6 +14,7 @@ const ogImage = new URL(image, Astro.site);
 const path = Astro.url.pathname;
 const links = [
   ['/#projects', 'Projects', path.startsWith('/work')],
+  ['/tests/', 'Tests', path.startsWith('/tests')],
   ['/notes/', 'Notes', path.startsWith('/notes')],
   ['/#about', 'About', false],
   ['/cv/', 'CV', false],
@@ -26,6 +29,7 @@ const links = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Keneth Ruiz, notes" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -47,6 +51,7 @@ const links = [
         <nav aria-label="Main">
           {links.map(([href, label, on]) => <a href={href} aria-current={on ? 'page' : undefined}>{label}</a>)}
           <a href="https://github.com/kenethruizgtz" class="gh">GitHub</a>
+          <CommandMenu />
         </nav>
       </div>
     </header>
@@ -120,6 +125,7 @@ const links = [
   }
   nav {
     display: flex;
+    align-items: center;
     font-size: 15px;
     font-weight: 500;
   }
@@ -135,6 +141,7 @@ const links = [
   }
   @media (max-width: 560px) {
     nav a[href='/#about'],
+    nav a[href='/tests/'],
     nav a.gh {
       display: none;
     }

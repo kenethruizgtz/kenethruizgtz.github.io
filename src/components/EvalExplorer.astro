@@ -41,6 +41,22 @@ const { run } = Astro.props;
   </ul>
 </div>
 
+<script>
+  // Links like /work/retention-agent/#case-7 open that test and scroll to it.
+  function openCase() {
+    const m = location.hash.match(/^#case-(.+)$/);
+    if (!m) return;
+    const li = document.getElementById(`case-${decodeURIComponent(m[1])}`);
+    const d = li?.querySelector('details');
+    if (!li || !d) return;
+    d.open = true;
+    li.classList.add('target');
+    li.scrollIntoView({ block: 'start' });
+  }
+  openCase();
+  addEventListener('hashchange', openCase);
+</script>
+
 <style>
   .meta { display: flex; gap: 6px 20px; flex-wrap: wrap; font-size: 14px; color: var(--grey); margin-bottom: 12px; }
   .meta strong { color: var(--ink); }
@@ -59,6 +75,8 @@ const { run } = Astro.props;
   .scenario { color: var(--grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .outcome { font-family: var(--mono); font-size: 12px; background: var(--soft); padding: 2px 7px; }
   details[open] summary .scenario { white-space: normal; }
+  li.target > details { box-shadow: inset 6px 0 0 var(--red); padding-left: 12px; }
+  li[id] { scroll-margin-top: 80px; }
   .body { padding: 4px 0 24px 56px; display: grid; gap: 16px; }
   dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 14px; }
   dt { color: var(--grey); font-size: 13px; }

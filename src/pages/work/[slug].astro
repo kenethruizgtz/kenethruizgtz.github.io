@@ -1,4 +1,5 @@
 ---
+import PolicyPlayground from '../../components/PolicyPlayground.astro';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Pipeline from '../../components/Pipeline.astro';
@@ -24,7 +25,7 @@ const fileUrl = (f: { path: string; line?: number }) => `${repoUrl}/blob/HEAD/${
 const runLines = d.run.trimEnd().split('\n');
 ---
 
-<Base title={`${d.title}, by Keneth Ruiz`} description={d.oneLiner}>
+<Base title={`${d.title}, by Keneth Ruiz`} description={d.oneLiner} image={`/cards/${entry.id}.png`}>
   <article>
     <header class="head">
       <div class="wrap">
@@ -75,6 +76,17 @@ const runLines = d.run.trimEnd().split('\n');
       </div>
     </section>
 
+    {entry.id === 'retention-agent' && (
+      <section class="sec" id="try">
+        <div class="wrap">
+          <div class="sec-aside">
+            <h2 class="sec-title">Try the policy</h2>
+            <p>The offer rules from the repo, copied to JavaScript. Load one of the test customers and try to apply an offer they aren’t allowed.</p>
+          </div>
+          <PolicyPlayground />
+        </div>
+      </section>
+    )}
     <section class="sec" id="run">
       <div class="wrap">
         <div class="sec-aside">

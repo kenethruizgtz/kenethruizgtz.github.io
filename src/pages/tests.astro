@@ -1,0 +1,268 @@
+---
+// Every test case from every project on one page, searchable down to the transcripts.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { evalsFor } from '../lib/evals';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const rows = work.flatMap((w) => {
+  const run = evalsFor(w.id);
+  return run.cases.map((c) => ({
+    slug: w.id,
+    project: w.data.short,
+    id: String(c.id),
+    label: c.label,
+    scenario: c.scenario,
+    expected: c.expected,
+    actual: c.actual,
+    pass: c.pass,
+    turns: c.transcript?.length ?? 0,
+    text: [c.label, c.scenario, c.expected, c.actual, '\u0001', c.detail ?? '', ...(c.transcript ?? []).map((t) => t.text)]
+      .join(' \n ')
+      .normalize('NFC')
+      .toLowerCase(),
+  }));
+});
+const total = rows.length;
+const withChat = rows.filter((r) => r.turns > 0).length;
+const tries = ['50 %', 'DNI', 'Catalan', 'penalización', 'Zahlungserinnerung', 'abrigo', 'humano'];
+---
+
+<Base
+  title="All tests, by Keneth Ruiz"
+  description={`All ${total} test cases from eight AI agents in one place, searchable down to the words in each conversation.`}
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-aside">
+        <h1 class="sec-title">All {total} tests</h1>
+        <p>
+          Every test case from the eight projects, from the latest run. {withChat} of them are whole conversations with a
+          customer played by another model. Search looks inside the conversations too.
+        </p>
+      </div>
+      <div>
+        <div class="bar">
+          <input id="q" type="search" placeholder="Search scenarios and conversations…" aria-label="Search tests" autocomplete="off" />
+          <select id="p" aria-label="Project">
+            <option value="">All projects</option>
+            {work.map((w) => <option value={w.id}>{w.data.short}</option>)}
+          </select>
+        </div>
+        <p class="tries">
+          Try:
+          {tries.map((t) => <button type="button" data-q={t}>{t}</button>)}
+        </p>
+        <p class="count" aria-live="polite"><b id="n">{total}</b> of {total}</p>
+        <ol class="all">
+          {rows.map((r) => (
+            <li data-slug={r.slug} data-text={r.text}>
+              <a href={`/work/${r.slug}/#case-${encodeURIComponent(r.id)}`}>
+                <span class="pj">{r.project} <span>#{r.id}</span></span>
+                <span class="sc">
+                  <b>{r.label}</b> {r.scenario}
+                  <em class="snip" hidden></em>
+                </span>
+                <span class="res">
+                  {r.actual}
+                  {r.turns > 0 && <small>{r.turns} turns</small>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p class="none" hidden>No test mentions that. The agents were tested in Spanish and German, so try a Spanish word.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const p = document.getElementById('p') as HTMLSelectElement;
+  const n = document.getElementById('n')!;
+  const none = document.querySelector<HTMLElement>('.none')!;
+  const items = [...document.querySelectorAll<HTMLLIElement>('.all li')];
+  // Accents don't matter: "catalan" finds "catalán". One base letter per accented letter keeps positions aligned.
+  const fold = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  const folded = new Map(items.map((li) => [li, fold(li.dataset.text!)]));
+
+  function snippet(text: string, flat: string, word: string) {
+    // Only quote the conversation or result detail; the scenario is already on screen.
+    const i = flat.indexOf(word, flat.indexOf('\u0001'));
+    if (i < 0) return '';
+    const a = Math.max(0, i - 60);
+    return (a > 0 ? '…' : '') + text.slice(a, i + word.length + 80).replace(/\s+/g, ' ') + '…';
+  }
+
+  function run() {
+    const words = fold(q.value.toLowerCase()).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const text = li.dataset.text!;
+      const flat = folded.get(li)!;
+      const ok = (!p.value || li.dataset.slug === p.value) && words.every((w) => flat.includes(w));
+      li.hidden = !ok;
+      const snip = li.querySelector<HTMLElement>('.snip')!;
+      const quote = ok && words.length ? snippet(text, flat, words[0]) : '';
+      snip.hidden = !quote;
+      snip.textContent = quote;
+      if (ok) shown++;
+    }
+    n.textContent = String(shown);
+    none.hidden = shown > 0;
+    const url = new URL(location.href);
+    q.value ? url.searchParams.set('q', q.value) : url.searchParams.delete('q');
+    p.value ? url.searchParams.set('p', p.value) : url.searchParams.delete('p');
+    history.replaceState(null, '', url);
+  }
+
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') ?? '';
+  p.value = params.get('p') ?? '';
+  q.addEventListener('input', run);
+  p.addEventListener('change', run);
+  document.querySelectorAll<HTMLButtonElement>('.tries button').forEach((b) =>
+    b.addEventListener('click', () => {
+      q.value = b.dataset.q!;
+      run();
+      q.focus();
+    }),
+  );
+  run();
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .bar input,
+  .bar select {
+    font: inherit;
+    font-size: 17px;
+    padding: 12px 14px;
+    border: 2px solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 48px;
+  }
+  .bar input {
+    flex: 1 1 320px;
+    outline: none;
+  }
+  .bar input:focus {
+    box-shadow: 6px 6px 0 var(--red);
+  }
+  .tries {
+    margin: 12px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--grey);
+  }
+  .tries button {
+    font: inherit;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    background: none;
+    color: var(--ink);
+    padding: 5px 9px;
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .tries button:hover {
+    border-color: var(--ink);
+  }
+  .count {
+    margin: 24px 0 8px;
+    font-size: 14px;
+    color: var(--grey);
+  }
+  .count b {
+    font-size: 28px;
+    font-weight: 800;
+    font-stretch: 112%;
+    color: var(--ink);
+    margin-right: 4px;
+  }
+  .all {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .all li[hidden] {
+    display: none;
+  }
+  .all a {
+    display: grid;
+    grid-template-columns: minmax(0, 11em) minmax(0, 1fr) minmax(0, 10em);
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-size: 14px;
+    align-items: baseline;
+  }
+  .all a:hover {
+    background: var(--soft);
+  }
+  .all a:hover .pj {
+    color: var(--red);
+  }
+  .pj {
+    font-weight: 700;
+  }
+  .pj span {
+    font-weight: 400;
+    color: var(--grey);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+  }
+  .sc {
+    color: var(--grey);
+  }
+  .sc b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .snip {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--ink);
+    border-left: 3px solid var(--red);
+    padding-left: 8px;
+  }
+  .snip[hidden] {
+    display: none;
+  }
+  .res {
+    text-align: right;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .res small {
+    display: block;
+    color: var(--grey);
+  }
+  .none {
+    color: var(--grey);
+    padding: 16px 0;
+  }
+  @media (max-width: 760px) {
+    .all a {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .sc {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

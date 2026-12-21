@@ -3,9 +3,16 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { evalsFor } from '../lib/evals';
 import repos from '../data/repos.json';
+import PolicyPlayground from '../components/PolicyPlayground.astro';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const runs = work.map((w) => ({ w, run: evalsFor(w.id) }));
+const kindOf: Record<string, string> = {
+  'claims-agent': 'Chat', 'retention-agent': 'Chat', 'returns-agent': 'Chat', 'rental-assistant': 'Chat',
+  'ap-digital-worker': 'Documents', 'collections-agent': 'Documents',
+  'check-call-agent': 'Voice', 'outbound-program': 'Email',
+};
+const kinds = ['All', 'Chat', 'Documents', 'Voice', 'Email'];
 const total = runs.reduce((n, r) => n + r.run.total, 0);
 const passed = runs.reduce((n, r) => n + r.run.passed, 0);
 const firstPassed = work.reduce((n, w) => n + w.data.iterations[0].passed, 0);
@@ -33,7 +40,7 @@ const code = [
 ];
 
 const demoRepos = new Set(work.map((w) => w.data.repo));
-const otherRepos = repos.filter((r) => !demoRepos.has(r.name) && r.name !== 'kenethruizgtz' && r.language);
+const otherRepos = repos.filter((r) => !demoRepos.has(r.name) && r.name !== 'kenethruizgtz' && r.name !== 'kenethruizgtz.github.io' && r.language);
 const ago = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 
 const ways = [
@@ -146,32 +153,46 @@ const jobs = [
   <section class="figures" aria-label="In numbers">
     <div class="wrap fig-in">
       <div><span class="n">{work.length}</span><p>agents, each with its code, a case study and a test suite</p></div>
-      <div><span class="n">{total}</span><p>test cases, all published with transcripts</p></div>
+      <div><span class="n">{total}</span><p>test cases, all published. <a href="/tests/">Search every one</a></p></div>
       <div><span class="n">{Math.round((firstPassed / total) * 100)}<small>%</small></span><p>passed on the first run. Every project says what broke and how I fixed it</p></div>
       <div><span class="n red">0</span><p>wrong approvals, off-policy offers or personal-data leaks in the final runs</p></div>
     </div>
   </section>
 
-  <section class="sec" id="projects">
+  <section class="sec wide" id="projects">
     <div class="wrap">
       <div class="sec-aside">
         <h2 class="sec-title">Projects</h2>
-        <p>Eight agents for made-up companies, built the way I build client work. Each card opens the case study, with the code, how to run it and every test.</p>
+        <p>Eight agents for made-up companies, built the way I build client work. Click one for the case study: what it does, the code, how to run it and every test.</p>
       </div>
-      <ul class="cards">
-        {runs.map(({ w, run }) => (
-          <li class="card">
-            <img src={`/shots/${w.id}-sm.webp`} alt={`Screenshot of the ${w.data.short.toLowerCase()} demo`} width="640" height="400" loading="lazy" />
-            <p class="client">{w.data.client}</p>
-            <h3><a href={`/work/${w.id}/`}>{w.data.short}</a></h3>
-            <p class="one">{w.data.oneLiner}</p>
-            <div class="card-foot">
-              <span class="score"><b>{run.passed}/{run.total}</b> tests</span>
-              <a class="code-link" href={`https://github.com/kenethruizgtz/${w.data.repo}`}>Code</a>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          {kinds.map((k, i) => (
+            <button type="button" class="chip" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {k}<span>{k === 'All' ? runs.length : runs.filter(({ w }) => kindOf[w.id] === k).length}</span>
+            </button>
+          ))}
+        </div>
+        <ol class="index">
+          {runs.map(({ w, run }, i) => (
+            <li class="row" data-kind={kindOf[w.id]} data-shot={`/shots/${w.id}-crop.webp`}>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="pname">
+                <h3><a href={`/work/${w.id}/`}>{w.data.short}</a></h3>
+                <p class="client">{w.data.client}</p>
+              </div>
+              <p class="one">{w.data.oneLiner}</p>
+              <div class="tail">
+                <span class="score"><b>{run.passed}/{run.total}</b> tests</span>
+                <span class="kind">{kindOf[w.id]}</span>
+                <a class="code-link" href={`https://github.com/kenethruizgtz/${w.data.repo}`} aria-label={`Code for ${w.data.short} on GitHub`}>Code ↗</a>
+              </div>
+              <img class="row-shot" src={`/shots/${w.id}-crop.webp`} alt="" width="560" height="350" loading="lazy" />
+            </li>
+          ))}
+        </ol>
+        <img class="peek" id="peek" alt="" width="560" height="350" aria-hidden="true" />
+      </div>
     </div>
   </section>
 
@@ -204,6 +225,16 @@ const jobs = [
           {passed} of {total} pass now. <a href="/notes/fix-the-test/">53 of the 58 first-run failures were fixed outside the prompt</a>: in the test, the tools, the simulator or my own policy code.
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="try">
+    <div class="wrap">
+      <div class="sec-aside">
+        <h2 class="sec-title">Try the rule yourself</h2>
+        <p>This is the discount policy from the telecom retention agent, running in your browser. Pick a customer, then make the model ask for something. The model can want whatever it likes. Only the list decides.</p>
+      </div>
+      <PolicyPlayground />
     </div>
   </section>
 
@@ -506,78 +537,177 @@ const jobs = [
     }
   }
 
-  /* Project cards */
-  .cards {
+  /* Project index */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .chip {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    background: none;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 7px 12px;
+    min-height: 40px;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .chip span {
+    font-weight: 400;
+    color: var(--grey);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .chip[aria-pressed='true'] span {
+    color: inherit;
+    opacity: 0.7;
+  }
+  .index {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 28px;
+    border-top: 2px solid var(--ink);
   }
-  .card {
-    position: relative;
+  .wide > .wrap > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .wide .sec-aside {
+    grid-column: 1 / -1;
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
   }
-  .card img {
-    aspect-ratio: 16 / 10;
-    width: 100%;
-    object-fit: cover;
-    object-position: top left;
-    border: 1px solid var(--line);
-    margin-bottom: 14px;
+  .wide .sec-aside p {
+    max-width: 52ch;
+    margin: 0;
   }
-  .client {
-    font-size: 13px;
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.2em minmax(0, 17em) minmax(0, 1fr) 9em;
+    gap: 20px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .row[hidden] {
+    display: none;
+  }
+  .num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 14px;
     color: var(--grey);
   }
-  .card h3 {
-    font-size: 26px;
-    margin: 4px 0 8px;
+  .row h3 {
+    font-size: 24px;
+    margin: 0 0 4px;
+    line-height: 1.1;
   }
-  .card h3 a {
+  .row h3 a {
     text-decoration: none;
   }
-  .card h3 a::after {
+  .row h3 a::after {
     content: '';
     position: absolute;
     inset: 0;
   }
-  .card:hover h3 a {
+  .row:hover h3 a,
+  .row:focus-within h3 a {
     color: var(--red);
   }
-  .card:hover img {
-    border-color: var(--ink);
+  .row:hover .num {
+    color: var(--red);
+  }
+  .client {
+    font-size: 13px;
+    color: var(--grey);
+    margin: 0;
   }
   .one {
     font-size: 15px;
+    margin: 0;
     color: var(--grey);
-    flex: 1;
   }
-  .card-foot {
+  .tail {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 2px solid var(--ink);
-    font-size: 15px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+    font-size: 14px;
   }
   .score b {
     font-weight: 800;
     font-stretch: 112%;
-    font-size: 20px;
+    font-size: 22px;
+  }
+  .kind {
+    color: var(--grey);
+    font-size: 13px;
   }
   .code-link {
     position: relative;
     z-index: 1;
     font-weight: 600;
-    padding: 10px 0 10px 16px;
+    padding: 6px 0;
   }
-  @media (max-width: 680px) {
-    .cards {
-      grid-template-columns: minmax(0, 1fr);
+  .row-shot {
+    display: none;
+  }
+  .peek {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 480px;
+    height: auto;
+    border: 2px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--red);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 30;
+    transition: opacity 0.12s;
+    background: #fff;
+  }
+  .peek.on {
+    opacity: 1;
+  }
+  @media (hover: none), (max-width: 900px) {
+    .peek {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: 2.4em minmax(0, 1fr);
+      gap: 6px 14px;
+    }
+    .one,
+    .tail,
+    .row-shot {
+      grid-column: 2;
+    }
+    .tail {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .row-shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      margin-top: 10px;
     }
   }
 
@@ -809,3 +939,34 @@ const jobs = [
     white-space: nowrap;
   }
 </style>
+
+<script>
+  // Filter chips for the project index.
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const rows = document.querySelectorAll<HTMLElement>('.index .row');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const kind = chip.dataset.kind;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      document.getElementById('peek')?.classList.remove('on');
+      rows.forEach((r) => (r.hidden = kind !== 'All' && r.dataset.kind !== kind));
+    }),
+  );
+
+  // A screenshot that follows the pointer over a project row (mouse only).
+  const peek = document.getElementById('peek') as HTMLImageElement | null;
+  if (peek && matchMedia('(hover: hover) and (min-width: 901px)').matches) {
+    rows.forEach((r) => {
+      r.addEventListener('mouseenter', () => {
+        peek.src = r.dataset.shot ?? '';
+        peek.classList.add('on');
+      });
+      r.addEventListener('mouseleave', () => peek.classList.remove('on'));
+      r.addEventListener('mousemove', (e) => {
+        const x = Math.min(e.clientX + 24, innerWidth - peek.offsetWidth - 16);
+        const y = Math.min(e.clientY + 24, innerHeight - peek.offsetHeight - 16);
+        peek.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+  }
+</script>

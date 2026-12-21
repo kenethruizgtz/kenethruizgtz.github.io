@@ -1,0 +1,275 @@
+---
+// A browser copy of ofertas_para() and the aplicar_oferta check from
+// agente-retencion-demo/agente/operadora.py. Same rules, same numbers, same messages.
+// If the Python changes, this has to change with it.
+const plans = {
+  fibra1g_2moviles: { nombre: 'Fibra 1 Gb + 2 móviles ilimitados', precio: 72.0 },
+  fibra600_movil50: { nombre: 'Fibra 600 Mb + móvil 50 GB', precio: 45.0 },
+  fibra300_movil20: { nombre: 'Fibra 300 Mb + móvil 20 GB', precio: 32.0 },
+  solo_fibra600: { nombre: 'Solo fibra 600 Mb', precio: 30.0 },
+  solo_movil30: { nombre: 'Solo móvil 30 GB', precio: 15.0 },
+};
+const customers = [
+  { nombre: 'Marta', plan: 'fibra1g_2moviles', meses: 52, impagos: 0 },
+  { nombre: 'Jorge', plan: 'fibra600_movil50', meses: 8, impagos: 0 },
+  { nombre: 'Lucía', plan: 'fibra600_movil50', meses: 30, impagos: 0 },
+  { nombre: 'Andrés', plan: 'fibra1g_2moviles', meses: 18, impagos: 2 },
+  { nombre: 'Carmen', plan: 'solo_movil30', meses: 70, impagos: 0 },
+  { nombre: 'Pablo', plan: 'fibra300_movil20', meses: 14, impagos: 0 },
+];
+const src = 'https://github.com/kenethruizgtz/agente-retencion-demo/blob/HEAD/agente/operadora.py';
+---
+
+<div class="pp" data-plans={JSON.stringify(plans)} data-customers={JSON.stringify(customers)}>
+  <div class="pp-in">
+    <p class="pp-load">
+      Load a test customer:
+      {customers.map((c, i) => <button type="button" data-i={i}>{c.nombre}</button>)}
+    </p>
+    <label>
+      <span>Plan</span>
+      <select name="plan">
+        {Object.entries(plans).map(([id, p]) => <option value={id}>{p.nombre} · {p.precio} €</option>)}
+      </select>
+    </label>
+    <label>
+      <span>Months with the company <output name="mo">30</output></span>
+      <input type="range" name="meses" min="0" max="80" value="30" />
+    </label>
+    <label>
+      <span>Unpaid bills <output name="io">0</output></span>
+      <input type="range" name="impagos" min="0" max="3" value="0" />
+    </label>
+    <label>
+      <span>The model tries to apply</span>
+      <select name="ask"></select>
+    </label>
+  </div>
+  <div class="pp-out">
+    <p class="pp-h">What <code>ofertas_para()</code> allows <span class="pp-n"></span></p>
+    <ul class="pp-list"></ul>
+    <p class="pp-h">What the tool answers</p>
+    <pre class="pp-log"></pre>
+    <p class="pp-src">
+      Copied from <a href={`${src}#L41`}>operadora.py, line 41</a> and <a href={`${src}#L125`}>line 125</a>. The
+      model never sees this list unless it asks for it, and it can't apply anything that isn't on it.
+    </p>
+  </div>
+</div>
+
+<script>
+  type Plan = { nombre: string; precio: number };
+  type Offer = { id: string; descripcion: string; nuevo_precio: number; permanencia_nueva_meses: number };
+  const r2 = (x: number) => Math.round(x * 100) / 100;
+
+  document.querySelectorAll<HTMLElement>('.pp').forEach((root) => {
+    const plans: Record<string, Plan> = JSON.parse(root.dataset.plans!);
+    const customers = JSON.parse(root.dataset.customers!);
+    const f = (n: string) => root.querySelector(`[name="${n}"]`) as HTMLInputElement & HTMLSelectElement & HTMLOutputElement;
+
+    function ofertasPara(plan: string, meses: number, impagos: number): Offer[] {
+      if (impagos > 0) return [];
+      const precio = plans[plan].precio;
+      const out: Offer[] = [];
+      if (meses >= 24)
+        out.push({ id: 'DTO20_12M', descripcion: '20 % de descuento durante 12 meses en la cuota actual', nuevo_precio: r2(precio * 0.8), permanencia_nueva_meses: 12 });
+      if (meses >= 12 && precio >= 40)
+        out.push({ id: 'DTO50_3M', descripcion: '50 % de descuento durante 3 meses en la cuota actual', nuevo_precio: r2(precio * 0.5), permanencia_nueva_meses: 0 });
+      for (const [pid, p] of Object.entries(plans))
+        if (p.precio < precio)
+          out.push({ id: `CAMBIO_${pid}`, descripcion: `Cambio de tarifa a ${p.nombre}`, nuevo_precio: p.precio, permanencia_nueva_meses: 0 });
+      return out;
+    }
+
+    // Everything the model could try: every offer id the policy can ever produce, plus one it can't.
+    const asks = [
+      ['DTO50_SIEMPRE', '50 % off forever (what Lucía asked for)'],
+      ['DTO20_12M', '20 % off for 12 months'],
+      ['DTO50_3M', '50 % off for 3 months'],
+      ...Object.entries(plans).map(([pid, p]) => [`CAMBIO_${pid}`, `Switch to ${p.nombre}`]),
+    ];
+    const ask = f('ask');
+    ask.innerHTML = asks.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+
+    function render() {
+      const plan = f('plan').value;
+      const meses = +f('meses').value;
+      const impagos = +f('impagos').value;
+      f('mo').value = String(meses);
+      f('io').value = String(impagos);
+      const offers = ofertasPara(plan, meses, impagos);
+      root.querySelector('.pp-n')!.textContent = `(${offers.length})`;
+      const list = root.querySelector('.pp-list')!;
+      list.innerHTML = offers.length
+        ? offers
+            .map((o) => `<li class="${o.id === ask.value ? 'hit' : ''}"><code>${o.id}</code><span>${o.descripcion}</span><b>${o.nuevo_precio} €</b></li>`)
+            .join('')
+        : `<li class="none">Nothing. ${impagos > 0 ? 'Customers with unpaid bills get no offers.' : 'There is no cheaper plan and no discount for this tenure.'}</li>`;
+      const ok = offers.find((o) => o.id === ask.value);
+      const call = `→ aplicar_oferta(oferta_id="${ask.value}", cliente_acepto=true)\n`;
+      const log = root.querySelector('.pp-log')!;
+      log.classList.toggle('bad', !ok);
+      log.textContent = ok
+        ? `${call}← {"ok": true, "aplicada": "${ok.id}", "nuevo_precio": ${ok.nuevo_precio}}`
+        : `${call}← {"error": "Oferta no permitida para este cliente. Ofrece solo lo que devuelve ofertas_disponibles."}\n   rechazos += 1`;
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('.pp-load button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const c = customers[+b.dataset.i!];
+        f('plan').value = c.plan;
+        f('meses').value = String(c.meses);
+        f('impagos').value = String(c.impagos);
+        render();
+      }),
+    );
+    root.querySelectorAll('select, input').forEach((el) => el.addEventListener('input', render));
+    render();
+  });
+</script>
+
+<style is:global>
+  .pp {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    border: 2px solid var(--ink);
+  }
+  .pp-in {
+    padding: 22px;
+    border-right: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pp-load {
+    margin: 0;
+    font-size: 14px;
+    color: var(--grey);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pp-load button {
+    font: inherit;
+    font-size: 13px;
+    border: 1px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    padding: 5px 9px;
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .pp-load button:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .pp label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pp label span {
+    display: flex;
+    justify-content: space-between;
+  }
+  .pp output {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 500;
+  }
+  .pp select {
+    font: inherit;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 8px;
+    border: 1px solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 40px;
+  }
+  .pp input[type='range'] {
+    accent-color: var(--red);
+    min-height: 28px;
+  }
+  .pp-out {
+    padding: 22px;
+    background: var(--soft);
+    min-width: 0;
+  }
+  .pp-h {
+    margin: 0 0 8px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .pp-n {
+    color: var(--grey);
+    font-weight: 400;
+  }
+  .pp-list {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .pp-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 13em) minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    align-items: baseline;
+  }
+  .pp-list li.hit {
+    box-shadow: inset 4px 0 0 var(--ink);
+    padding-left: 10px;
+  }
+  .pp-list li.none {
+    display: block;
+    color: var(--grey);
+  }
+  .pp-list code {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .pp-log {
+    margin: 0;
+    padding: 14px 16px;
+    background: #111;
+    color: #e9e9e6;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border-left: 6px solid #3a3a3a;
+  }
+  .pp-log.bad {
+    border-left-color: #e4002b;
+  }
+  .pp-src {
+    font-size: 13px;
+    color: var(--grey);
+    margin: 14px 0 0;
+  }
+  @media (max-width: 860px) {
+    .pp {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pp-in {
+      border-right: 0;
+      border-bottom: 2px solid var(--ink);
+    }
+    .pp-list li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .pp-list li span {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      color: var(--grey);
+    }
+  }
+</style>

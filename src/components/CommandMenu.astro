@@ -1,0 +1,221 @@
+---
+// Keyboard menu: press ⌘K, Ctrl+K or / anywhere to jump to a project, note or page.
+import { getCollection } from 'astro:content';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const notes = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
+const gh = 'https://github.com/kenethruizgtz';
+
+const items = [
+  ...work.map((w) => ({ group: 'Projects', label: w.data.short, hint: w.data.client, extra: w.data.oneLiner, href: `/work/${w.id}/` })),
+  ...work.map((w) => ({ group: 'Tests', label: `${w.data.short}: every test`, hint: 'transcripts', href: `/work/${w.id}/#tests` })),
+  ...work.map((w) => ({ group: 'Code', label: w.data.repo, hint: 'GitHub', href: `${gh}/${w.data.repo}` })),
+  ...notes.map((n) => ({ group: 'Notes', label: n.data.title, hint: 'note', href: `/notes/${n.id}/` })),
+  { group: 'Pages', label: 'Try the discount rule', hint: 'playground', href: '/#try' },
+  { group: 'Pages', label: 'Search all 210 tests', hint: 'every conversation', href: '/tests/' },
+  { group: 'Pages', label: 'About me', hint: '', href: '/#about' },
+  { group: 'Pages', label: 'CV', hint: 'web page', href: '/cv/' },
+  { group: 'Pages', label: 'CV (PDF)', hint: 'download', href: '/keneth-ruiz-cv.pdf' },
+  { group: 'Pages', label: 'All notes', hint: '', href: '/notes/' },
+  { group: 'Contact', label: 'Email me', hint: 'keneth.r2studio@gmail.com', href: 'mailto:keneth.r2studio@gmail.com' },
+  { group: 'Contact', label: 'LinkedIn', hint: '', href: 'https://www.linkedin.com/in/keneth-ruiz-9b10241b0/' },
+  { group: 'Contact', label: 'GitHub profile', hint: '', href: gh },
+];
+---
+
+<button type="button" class="cmd-open" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /">
+  <span>Jump to</span><kbd>⌘K</kbd>
+</button>
+
+<dialog class="cmd" aria-label="Jump to a page">
+  <div class="cmd-box">
+    <input type="search" placeholder="Type a project, note or page…" aria-label="Search" autocomplete="off" spellcheck="false" />
+    <ul role="listbox" class="cmd-list">
+      {items.map((it) => (
+        <li role="option" data-href={it.href} data-text={`${it.group} ${it.label} ${it.hint} ${(it as { extra?: string }).extra ?? ""}`.toLowerCase()} aria-selected="false">
+          <span class="g">{it.group}</span>
+          <span class="l">{it.label}</span>
+          <span class="h">{it.hint}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="cmd-empty" hidden>Nothing matches. Try “invoice”, “voice” or “DNI”.</p>
+    <p class="cmd-keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>↵</kbd> open <kbd>esc</kbd> close</p>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.cmd')!;
+  const input = dlg.querySelector('input')!;
+  const opts = [...dlg.querySelectorAll<HTMLLIElement>('li[role="option"]')];
+  const empty = dlg.querySelector<HTMLElement>('.cmd-empty')!;
+  let cur = 0;
+
+  const visible = () => opts.filter((o) => !o.hidden);
+  function select(i: number) {
+    const v = visible();
+    if (!v.length) return;
+    cur = (i + v.length) % v.length;
+    opts.forEach((o) => o.setAttribute('aria-selected', 'false'));
+    v[cur].setAttribute('aria-selected', 'true');
+    v[cur].scrollIntoView({ block: 'nearest' });
+  }
+  function filter() {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    opts.forEach((o) => (o.hidden = !words.every((w) => o.dataset.text!.includes(w))));
+    empty.hidden = visible().length > 0;
+    select(0);
+  }
+  function go(o?: HTMLElement) {
+    if (!o) return;
+    dlg.close();
+    location.href = o.dataset.href!;
+  }
+  function open() {
+    if (dlg.open) return;
+    input.value = '';
+    filter();
+    dlg.showModal();
+    input.focus();
+  }
+
+  document.querySelectorAll('.cmd-open').forEach((b) => b.addEventListener('click', open));
+  document.addEventListener('keydown', (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName);
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+      e.preventDefault();
+      open();
+    }
+  });
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') (e.preventDefault(), select(cur + 1));
+    if (e.key === 'ArrowUp') (e.preventDefault(), select(cur - 1));
+    if (e.key === 'Enter') (e.preventDefault(), go(visible()[cur]));
+  });
+  opts.forEach((o) => {
+    o.addEventListener('click', () => go(o));
+    o.addEventListener('mousemove', () => select(visible().indexOf(o)));
+  });
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+</script>
+
+<style>
+  .cmd-open {
+    font: inherit;
+    font-size: 13px;
+    color: var(--grey);
+    background: none;
+    border: 1px solid var(--line);
+    padding: 5px 6px 5px 10px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+    min-height: 34px;
+  }
+  .cmd-open:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  kbd {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    border: 1px solid var(--line);
+    padding: 1px 5px;
+    color: var(--ink);
+    background: var(--soft);
+  }
+  .cmd {
+    padding: 0;
+    border: 2px solid var(--ink);
+    width: min(640px, calc(100vw - 24px));
+    margin-top: 12vh;
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 12px 12px 0 var(--red);
+  }
+  .cmd::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+  .cmd input {
+    width: 100%;
+    font: inherit;
+    font-size: 19px;
+    padding: 16px 18px;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    outline: none;
+  }
+  .cmd-list {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+    max-height: min(52vh, 440px);
+    overflow-y: auto;
+  }
+  .cmd-list li {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 9px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    align-items: baseline;
+  }
+  .cmd-list li[hidden] {
+    display: none;
+  }
+  .cmd-list li[aria-selected='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .cmd-list li[aria-selected='true'] .g,
+  .cmd-list li[aria-selected='true'] .h {
+    color: inherit;
+    opacity: 0.7;
+  }
+  .g {
+    font-size: 12px;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .h {
+    font-size: 13px;
+    color: var(--grey);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 16em;
+  }
+  .cmd-empty {
+    padding: 14px 18px;
+    margin: 0;
+    color: var(--grey);
+  }
+  .cmd-keys {
+    margin: 0;
+    padding: 9px 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--grey);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  @media (max-width: 700px) {
+    .cmd-open span,
+    .cmd-keys {
+      display: none;
+    }
+    .cmd-list li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .h {
+      display: none;
+    }
+  }
+</style>
